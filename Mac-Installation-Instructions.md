@@ -10,7 +10,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
 3. After installing gcc9, set it as default gcc. To find the installed versions of gcc use the command `port select --list gcc`. Since we have only gcc9,
     ```bash
     sudo port select --set gcc mp-gcc9
-4. Install openmpi. 
+4. Install openmpi. Again multiple versions of openmpi are avaialable. Here openmpi version that matches with gcc9 is installed.
     ```bash
     sudo port install openmpi-gcc9
     sudo port select --set mpi openmpi-gcc9-fortran
