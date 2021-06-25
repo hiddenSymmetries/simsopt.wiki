@@ -11,7 +11,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
 4. Install openmpi. 
     > sudo port install openmpi
 
-## Conda installation instructions
+## Conda
 Coming soon.
 
 # Install simsopt
