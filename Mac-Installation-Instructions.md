@@ -2,18 +2,17 @@
 Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. Then use a virtual environment either from conda or python3 venv.
 ## Macports
 
-1. Install macports. The installation instructions can be found [here](https://www.macports.org/install.php).
+1. Install macports. The installation instructions can be found [here](https://www.macports.org/install.php). (For catalina, you need to install xcode 11.5 and command line tools 11.5 to be compatible with macports)
 
-2. Install gcc. Here gcc9 is shown. To find out the available versions of gcc use `port search gcc`.
+2. Install openmpi. Again multiple versions of openmpi are avaialable. Here openmpi version that matches with clang11 is installed.
     ```bash
-    sudo port install gcc9
-3. After installing gcc9, set it as default gcc. To find the installed versions of gcc use the command `port select --list gcc`. Since we have only gcc9,
+    sudo port install openmpi-clang11
+    sudo port select --set mpi openmpi-clang11-fortran
+    ```
+   Installation of openmpi-clang11 also install python 3.9. Set this version of python3.9 as default python version.
     ```bash
-    sudo port select --set gcc mp-gcc9
-4. Install openmpi. Again multiple versions of openmpi are avaialable. Here openmpi version that matches with gcc9 is installed.
-    ```bash
-    sudo port install openmpi-gcc9
-    sudo port select --set mpi openmpi-gcc9-fortran
+    sudo port select --set python python39
+    sudo port select --set python3 python39
     ```
 5. (Optional) Install wget, if you want to download simsopt source code as a  zip file
     ```bash
@@ -23,7 +22,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
 Coming soon.
 
 ## Python3 venv
-Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. 
+Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports.
 1. Create a virtual environment named `simsopt_ve` using `venv` module
     ```bash
     python3 -m venv <path_where_you_want_the_venv>/simsopt_ve
@@ -39,6 +38,10 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     ```bash
     conda activate <your_ve>
     ```
+   Otherwise use python3-venv module 
+    ```bash
+    source <path_where_you_want_the_venv>/simsopt_ve/bin/activate
+    
 1. Install simsopt. It is advisable to install mpi4py also along with simsopt. 
     1. If installing from pypi, it is very simple.
          ```
