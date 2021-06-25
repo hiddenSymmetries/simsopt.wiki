@@ -22,7 +22,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
 Coming soon.
 
 ## Python3 venv
-Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports.
+Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran the step 2 in Macports section
 1. Create a virtual environment named `simsopt_ve` using `venv` module
     ```bash
     python3 -m venv <path_where_you_want_the_venv>/simsopt_ve
