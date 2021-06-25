@@ -1,5 +1,5 @@
 # Mac installation instructions
-Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. Then install conda 
+Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. Then install conda.
 ## Macports
 
 1. Install macports. The installation instructions can be found [here](https://www.macports.org/install.php).
