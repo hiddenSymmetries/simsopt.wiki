@@ -1,5 +1,6 @@
 # Mac installation instructions
-Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. Then use a virtual environment either from conda or python3 venv.
+Before installing `simsopt`, use a virtual environment either from conda or python3 venv. If using python3 venv,  get `openmpi` and also python3 either through HomeBrew or MacPorts.
+
 ## Macports
 
 1. Install macports. The installation instructions can be found [here](https://www.macports.org/install.php). (For catalina, you need to install xcode 11.5 and command line tools 11.5 to be compatible with macports)
@@ -34,16 +35,24 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
 3. To confirm that `simsopt_ve` is activated, run `which python`, which should point to `<path_where_you_want_the_venv>/simsopt_ve/bin/python`.
 
 # Install simsopt
-0. If using conda virtual environment, activate the virtual environment
+0. If using conda, activate the conda virtual environment
     ```bash
-    conda activate <your_ve>
+    conda activate <your_conda_ve>
     ```
-   Otherwise use python3-venv module 
+   Otherwise activate the virtual environment based on python3-venv 
     ```bash
     source <path_where_you_want_the_venv>/simsopt_ve/bin/activate
     
-1. Install simsopt. It is advisable to install mpi4py also along with simsopt. 
-    1. If installing from pypi, it is very simple.
+1. Install simsopt. It is advisable to install mpi4py. 
+    0. If you are using conda, first install mpi4py
+         ```
+         conda install -c anaconda -n <your_conda_ve> mpi4py
+
+    1. If installing from pypi inside conda virtual environment, run
+         ```
+         pip install "simsopt"
+         ```
+       else to install mpi4py along with simsopt run
          ```
          pip install "simsopt[MPI]"
          ```
@@ -60,9 +69,12 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
           ```
     4. For editable install (if you are a developer, you don't want to repeatedly reinstall simsopt after changing the source code), use the `-e` flag. Otherwise you can omit the `-e` flag.
          ```bash
+         pip install -e .
+         ```
+       or 
+         ```bash
          pip install -e ".[MPI]"
          ```
-    
 ## Notes
 1. If you are installing simsopt at multiple environments with different compilers or different versions of libraries, use `--no-cache-dir` option when running the pip command.
      ```bash
