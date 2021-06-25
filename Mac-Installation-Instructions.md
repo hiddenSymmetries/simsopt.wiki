@@ -44,11 +44,12 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     source <path_where_you_want_the_venv>/simsopt_ve/bin/activate
     
 1. Install simsopt. It is advisable to install mpi4py. 
-    0. If you are using conda, first install mpi4py
-         ```
+    1. If you are using conda, first install mpi4py
+         ```bash
          conda install -c anaconda -n <your_conda_ve> mpi4py
+         ```
 
-    1. If installing from pypi inside conda virtual environment, run
+    2. If installing from pypi inside conda virtual environment, run
          ```
          pip install "simsopt"
          ```
@@ -56,13 +57,13 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
          ```
          pip install "simsopt[MPI]"
          ```
-    2. For local install, get the source code either by downloading the zip file and unzip or via git. If using zip file
+    3. For local install, get the source code either by downloading the zip file and unzip or via git. If using zip file
          ```bash
           wget https://github.com/hiddenSymmetries/simsopt/archive/refs/heads/master.zip
           unzip master.zip
           cd simsopt-master
          ```
-    3. If you are cloning from github
+    4. If you are cloning from github
           ```bash
           git clone git@github.com:hiddenSymmetries/simsopt.git
           cd simsopt
