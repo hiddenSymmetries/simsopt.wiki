@@ -4,7 +4,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
 
 1. Install macports. The installation instructions can be found [here](https://www.macports.org/install.php). (For catalina, you need to install xcode 11.5 and command line tools 11.5 to be compatible with macports)
 
-2. Install openmpi. Again multiple versions of openmpi are avaialable. Here openmpi version that matches with clang11 is installed.
+2. Install openmpi. Multiple versions of openmpi are avaialable. Here openmpi version that matches with clang11 is installed.
     ```bash
     sudo port install openmpi-clang11
     sudo port select --set mpi openmpi-clang11-fortran
