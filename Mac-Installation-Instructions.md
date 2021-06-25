@@ -33,7 +33,7 @@ Coming soon.
           git clone git@github.com:hiddenSymmetries/simsopt.git
           cd simsopt
           ```
-    4. For editable install (if you are a developer, you don't want to reinstall simsopt after changing the source code), use the `-e` flag. Otherwise you can omit the `-e` flag.
+    4. For editable install (if you are a developer, you don't want to repeatedly reinstall simsopt after changing the source code), use the `-e` flag. Otherwise you can omit the `-e` flag.
          ```bash
          pip install -e ".[MPI]"
          ```
