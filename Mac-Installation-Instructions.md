@@ -10,6 +10,8 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
     > sudo port select --set gcc mp-gcc9
 4. Install openmpi. 
     > sudo port install openmpi
+5. (Optional) Install wget, if you want to download simsopt source code as a  zip file
+    > sudo port install wget
 
 ## Conda
 Coming soon.
@@ -20,9 +22,19 @@ Coming soon.
 1. Install simsopt. It is advisable to install mpi4py also along with simsopt. 
     1. If installing from pypi, it is very simple.
          > pip install "simsopt[MPI]"
-    2. For local install, get the source code either by downloading the zip file and unzip or via git. Then change to the simsopt directory and do a local install. For editable install (if you are a developer, you don't want to reinstall simsopt after changing the source code), use the `-e` flag.
+    2. For local install, get the source code either by downloading the zip file and unzip or via git. If using zip file
          ```bash
-         cd simsopt
+          wget https://github.com/hiddenSymmetries/simsopt/archive/refs/heads/master.zip
+          unzip master.zip
+          cd simsopt-master
+         ```
+    3. If you are cloning from github
+          ```bash
+          git clone git@github.com:hiddenSymmetries/simsopt.git
+          cd simsopt
+          ```
+    4. For editable install (if you are a developer, you don't want to reinstall simsopt after changing the source code), use the `-e` flag. Otherwise you can omit the `-e` flag.
+         ```bash
          pip install -e ".[MPI]"
          ```
     
