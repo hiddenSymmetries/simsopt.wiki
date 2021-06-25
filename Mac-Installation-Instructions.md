@@ -12,7 +12,7 @@ Before installing `simsopt`, get `openmpi` either through HomeBrew or MacPorts. 
     sudo port select --set gcc mp-gcc9
 4. Install openmpi. 
     ```bash
-    sudo port install openmpi
+    sudo port install openmpi-gcc9
     sudo port select --set mpi openmpi-gcc9-fortran
     ```
 5. (Optional) Install wget, if you want to download simsopt source code as a  zip file
