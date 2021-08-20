@@ -18,9 +18,7 @@ Before installing `simsopt`, use a virtual environment either from conda or pyth
 5. (Optional) Install wget, if you want to download simsopt source code as a  zip file
     ```bash
     sudo port install wget
-
-## Conda
-Coming soon.
+    ```
 
 ## Python3 venv
 Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran the step 2 in Macports section
@@ -81,3 +79,37 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
      ```bash
      pip install --no-cache-dir "simsopt[MPI]"
 
+# Simsopt install with conda tool-chain only
+
+The following instructions for conda work for installing vmec also.
+1. Install conda. The installation instructions can be found [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html). (For catalina, you can install xcode up to version 12.1 and command line tools up to v12.1 before installing conda)
+
+2. Add conda-forge channel. 
+    ```bash
+    conda config --add channels conda-forge
+    ```
+3. Create a conda virtual environment and activate it. Instructions can be found [here](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
+
+4. Install netcdf-fortran, openmpi-mpicc, openmpi-mpifort, and openblas (for VMEC2000)
+    ```bash
+    conda install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas
+    ```
+    Also install VMEC build dependencies such as mpi4py, scikit-build, numpy, f90wrap
+    ```bash
+    conda install mpi4py scikit-build numpy f90wrap
+    ```
+5. Install VMEC2000 from github.com/hiddensymmetries. Follow the instructions [here] (https://github.com/hiddensymmetries/vmec2000). Copy cmake/machines/cmake_mac_manual_conda_config.json to cmake_config_file.json. Then install VMEC2000.
+
+5. Build simsopt wheel. First, manually install the build dependencies.
+    ```bash
+    pip install "setuptools[scm]"
+    ```
+   Inside the simsopt folder, build the wheel by running
+    ```bash
+    python setup.py bdist_wheel
+    ```
+   Change to dist folder and install simsopt from the newly built whl file by running
+    ```bash
+    cd dist
+    pip install <newly-built-file-ending-with-.whl>
+    ```
