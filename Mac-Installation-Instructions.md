@@ -92,7 +92,7 @@ The following instructions for conda work for installing vmec also.
 
 4. Install netcdf-fortran, openmpi-mpicc, openmpi-mpifort, and openblas (for VMEC2000)
     ```bash
-    conda install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas
+    conda install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas scalapack
     ```
     Also install VMEC build dependencies such as mpi4py, scikit-build, numpy, f90wrap
     ```bash
