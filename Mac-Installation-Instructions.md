@@ -98,7 +98,7 @@ The following instructions for conda work for installing vmec also.
     ```bash
     conda install mpi4py scikit-build numpy f90wrap
     ```
-5. Install VMEC2000 from github.com/hiddensymmetries. Follow the instructions [here] (https://github.com/hiddensymmetries/vmec2000). Copy cmake/machines/cmake_mac_manual_conda_config.json to cmake_config_file.json. Then install VMEC2000.
+5. Install VMEC2000 from github.com/hiddensymmetries. Follow the instructions [here](https://github.com/hiddensymmetries/vmec2000). Copy cmake/machines/cmake_mac_manual_conda_config.json to cmake_config_file.json. Then install VMEC2000.
 
 5. Build simsopt wheel. First, manually install the build dependencies.
     ```bash
