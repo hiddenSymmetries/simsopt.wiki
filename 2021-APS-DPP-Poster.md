@@ -1,5 +1,5 @@
 # Links
-
+0. [**Poster**](https://github.com/hiddenSymmetries/simsopt/blob/master/docs/source/presentations/2021/APS_DPP_simsopt_poster.pdf)
 1. [Simsopt Source Code](https://github.com/hiddenSymmetries/simsopt)
 2. [Simsopt Documentation](https://simsopt.readthedocs.io/en/latest/)
 3. [Github page for HiddenSymmetries](https://github.com/hiddenSymmetries)
