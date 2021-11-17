@@ -1,13 +1,6 @@
 Here, instructions are given for installing simsopt from source on the IPP cluster Cobra. These steps worked as of 17 November 2021. Similar steps should work on the IPP cluster Raven.
 
-Begin with the following modules loaded:
-
-~~~~
-Currently Loaded Modulefiles:
-  1) intel/19.1.3         3) mkl/2020.4           5) netcdf-mpi/4.4.1     7) gcc/9
-  2) impi/2019.9          4) hdf5-mpi/1.8.22      6) anaconda/3/2020.02
-~~~~
-Even though the Intel compiler will be used, it is necessary to load the gcc module, as the Intel C++ compiler relies on some gnu libraries.
+First, make sure the `anaconda/3/2020.02` module is loaded. 
 
 Next, we will set up a conda virtual environment with simsopt and all of its dependencies. As many packages as possible are installed via `conda`, and those that are not available on conda are installed via `pip`. Anywhere in your file system, create a file named `simsopt.yml` with the following contents:
 ~~~~
@@ -35,6 +28,37 @@ Now run
 ~~~~
 conda env create -f simsopt.yml
 ~~~~
-It will take a few minutes for `conda` to set up the virtual environment.
+It will take a few minutes for `conda` to download the packages for the virtual environment.
 
+If you have not previously run `conda init`, do this now. You will be instructed to log out and log in again. Do this.
+
+Now, to activate the conda virtual environment that we will use for simsopt, enter
+~~~~
+conda activate simsopt
+~~~~
+Your prompt should now begin with the conda environment in parentheses, as in
+~~~~
+(/u/mlan/conda-envs/simsopt) mlan@cobra03:~>
+~~~~
+(but with your username in place of `mlan`.)
+
+At this point, ensure the following modules are loaded:
+
+~~~~
+Currently Loaded Modulefiles:
+  1) intel/19.1.3         3) mkl/2020.4           5) netcdf-mpi/4.4.1     7) gcc/9
+  2) impi/2019.9          4) hdf5-mpi/1.8.22      6) anaconda/3/2020.02
+~~~~
+Even though the Intel compiler will be used, it is necessary to load the gcc module, as the Intel C++ compiler relies on some gnu libraries. There is a known issue with VMEC and `gcc/10`, so use `gcc/9` for now.
+
+Next, we must build `mpi4py` using the system's MPI. To do this, run
+~~~~
+env MPICC=mpiicc pip install --no-cache-dir mpi4py
+~~~~
+
+Now navigate to your copy of the simsopt repostitory. (If you haven't already downloaded it, this can be done with `git clone https://github.com/hiddenSymmetries/simsopt.git`.) Now run
+~~~~
+CC=icc CXX=icpc pip install -v -e .
+~~~~
+(The `-v` flag causes more diagnostic output to be printed, and the `-e` flag makes the installation "editable", so changes you make to the python source will be immediately reflected in the installed simsopt module.) It will take a minute to compile the compiled parts of simsopt. Warnings about `unknown option '-ffp-contract=fast'` can be ignored. If anything goes wrong, it is sometimes necessary to delete the `build` directory before trying again, to ensure a clean build.
 
