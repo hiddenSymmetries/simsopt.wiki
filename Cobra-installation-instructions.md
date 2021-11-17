@@ -1,4 +1,4 @@
-Here, instructions are given for installing simsopt from source on the IPP cluster Cobra. These steps worked as of 17 November 2021. Similar steps should work on the IPP cluster Raven.
+Here, instructions are given for installing simsopt from source on the IPP cluster Cobra. These steps worked as of 17 November 2021. Similar steps should work on the IPP cluster Raven. Note that at any stage, you can run `conda list` or `pip list` to list the conda and/or python packages that are installed in your current conda virtual environment.
 
 First, make sure the `anaconda/3/2020.02` module is loaded. 
 
@@ -73,7 +73,18 @@ MPID_Init(950).......:
 MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
 ~~~~
 
-If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here. If you do want to use VMEC inside a simsopt optimization, clone the repository for the python-wrapped VMEC using `git clone https://github.com/hiddenSymmetries/VMEC2000.git`, and navigate to the cloned repository using `cd VMEC2000`. Edit `cmake_config_file.json` as follows:
+If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here.
+
+If you do want to use VMEC inside a simsopt optimization, first our fork of `f90wrap` must be installed using
+~~~~
+pip install -U git+https://github.com/zhucaoxiang/f90wrap
+~~~~
+Next, clone the repository for the python-wrapped VMEC using `git clone https://github.com/hiddenSymmetries/VMEC2000.git`, and navigate to the cloned repository using `cd VMEC2000`. 
+Copy the Cobra configuration file using
+~~~~
+cp cmake/machines/cobra_intel.json cmake_config_file.json
+~~~~
+Or, equivalently, you can edit the `cmake_config_file.json` file to look as follows:
 ~~~~
 {
     "cmake_args": [
@@ -87,4 +98,14 @@ If you do not require VMEC, (for instance if you are doing stage-2 coil optimiza
         "-DBLACS_LIB_DIR=/mpcdf/soft/SLE_12/packages/x86_64/intel_parallel_studio/2020.1/mkl/lib/intel64",
         "-DBLACS_LIB_NAME=mkl_blacs_intelmpi_lp64"]
 }
+~~~~
+Now run
+~~~~
+python setup.py install
+~~~~
+If anything goes wrong with the compilation and you need to re-build the vmec module, you may want to delete the `_skbuild` directory, so a clean build is performed.
+
+Finally, if you would like to use `booz_xform`, it can be installed via
+~~~~
+pip install booz_xform
 ~~~~
