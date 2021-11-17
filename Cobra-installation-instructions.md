@@ -73,3 +73,18 @@ MPID_Init(950).......:
 MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
 ~~~~
 
+If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here. If you do want to use VMEC inside a simsopt optimization, clone the repository for the python-wrapped VMEC using `git clone https://github.com/hiddenSymmetries/VMEC2000.git`, and navigate to the cloned repository using `cd VMEC2000`. Edit `cmake_config_file.json` as follows:
+~~~~
+{
+    "cmake_args": [
+        "-DCMAKE_C_COMPILER=mpiicc",
+        "-DCMAKE_CXX_COMPILER=mpiicpc",
+        "-DCMAKE_Fortran_COMPILER=mpiifort",
+        "-DNETCDF_INC_PATH=/mpcdf/soft/SLE_12/packages/skylake/netcdf-mpi/intel_19.1.1-19.1.1-impi_2019.7-2019.7.217/4.4.1/include",
+        "-DNETCDF_LIB_PATH=/mpcdf/soft/SLE_12/packages/skylake/netcdf-mpi/intel_19.1.1-19.1.1-impi_2019.7-2019.7.217/4.4.1/lib",
+        "-DSCALAPACK_LIB_DIR=/mpcdf/soft/SLE_12/packages/x86_64/intel_parallel_studio/2020.1/mkl/lib/intel64",
+        "-DSCALAPACK_LIB_NAME=mkl_scalapack_lp64",
+        "-DBLACS_LIB_DIR=/mpcdf/soft/SLE_12/packages/x86_64/intel_parallel_studio/2020.1/mkl/lib/intel64",
+        "-DBLACS_LIB_NAME=mkl_blacs_intelmpi_lp64"]
+}
+~~~~
