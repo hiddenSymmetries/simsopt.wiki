@@ -55,10 +55,21 @@ Next, we must build `mpi4py` using the system's MPI. To do this, run
 ~~~~
 env MPICC=mpiicc pip install --no-cache-dir mpi4py
 ~~~~
+(The `--no-cache-dir` option is usually unnecessary, but it ensures that a clean build is performed in case any temporary files are left from previous unsuccessful build attempts.)
 
 Now navigate to your copy of the simsopt repostitory. (If you haven't already downloaded it, this can be done with `git clone https://github.com/hiddenSymmetries/simsopt.git`.) Now run
 ~~~~
 CC=icc CXX=icpc pip install -v -e .
 ~~~~
 (The `-v` flag causes more diagnostic output to be printed, and the `-e` flag makes the installation "editable", so changes you make to the python source will be immediately reflected in the installed simsopt module.) It will take a minute to compile the compiled parts of simsopt. Warnings about `unknown option '-ffp-contract=fast'` can be ignored. If anything goes wrong, it is sometimes necessary to delete the `build` directory before trying again, to ensure a clean build.
+
+At this point, simsopt should be installed.
+
+Note that on Cobra, simsopt modules can only be imported in python from a compute node (either via a batch script or interactive session), not from a login node. The reason is that Cobra does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
+~~~~
+Abort(1091087) on node 0 (rank 0 in comm 0): Fatal error in PMPI_Init_thread: Other MPI error, error stack:
+MPIR_Init_thread(136): 
+MPID_Init(950).......: 
+MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
+~~~~
 
