@@ -40,7 +40,7 @@ Your prompt should now begin with the conda environment in parentheses, as in
 ~~~~
 (/u/mlan/conda-envs/simsopt) mlan@cobra03:~>
 ~~~~
-(but with your username in place of `mlan`.)
+(but with your username in place of `mlan`.) You may wish to add `conda activate simsopt` to your `.bashrc` script so you do not need to manually type it every time you log in.
 
 At this point, ensure the following modules are loaded:
 
@@ -65,12 +65,16 @@ CC=icc CXX=icpc pip install -v -e .
 
 At this point, simsopt should be installed.
 
-Note that on Cobra, simsopt modules can only be imported in python from a compute node (either via a batch script or interactive session), not from a login node. The reason is that Cobra does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
+Note that on Cobra, simsopt modules can only be imported in python from a compute node (either via a batch script or using `srun` in an [interactive session](https://docs.mpcdf.mpg.de/doc/computing/cobra-user-guide.html#interactive-debug-runs)), not from a login node. The reason is that Cobra does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
 ~~~~
 Abort(1091087) on node 0 (rank 0 in comm 0): Fatal error in PMPI_Init_thread: Other MPI error, error stack:
 MPIR_Init_thread(136): 
 MPID_Init(950).......: 
 MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
+~~~~
+To check the installation, you can log in to `cobra-i.mpcdf.mpg.de` (`cobra03-cobra06`) and try the following:
+~~~~
+srun -n 1 -p interactive python -c "import vmec; print('success')"
 ~~~~
 
 If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here.
@@ -105,7 +109,15 @@ python setup.py install
 ~~~~
 If anything goes wrong with the compilation and you need to re-build the vmec module, you may want to delete the `_skbuild` directory, so a clean build is performed.
 
-Finally, if you would like to use `booz_xform`, it can be installed via
+If you would like to use `booz_xform`, it can be installed via
 ~~~~
 pip install booz_xform
+~~~~
+Finally, before importing the vmec python module, you must add the MKL and NetCDF libraries to the path:
+~~~~
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${MKL_HOME}/lib/intel64:${NETCDF_HOME}/lib
+~~~~
+(You may wish to add the line above to your `.bashrc` file for convenience.) Now you should be able to import the vmec python module:
+~~~~
+srun -n 1 -p interactive python -c "import vmec; print('success')"
 ~~~~
