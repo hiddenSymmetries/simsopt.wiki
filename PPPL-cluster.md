@@ -1,4 +1,6 @@
-This Wiki page documents the steps to install VMEC2000 and simsoopt on PPPL cluster
+This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL cluster
+
+# VMEC 
 
 ## Conda virtual environment
 1. Load conda module
@@ -13,6 +15,7 @@ This Wiki page documents the steps to install VMEC2000 and simsoopt on PPPL clus
    ```
    conda activate sims_int_py39
    ```
+
 ## Intel Compiler
 ### Dependencies
 1. Load all the required compilers and libraries by running
@@ -24,6 +27,33 @@ This Wiki page documents the steps to install VMEC2000 and simsoopt on PPPL clus
    ```
    export MKLROOT=/usr/pppl/intel/2020.u1/compilers_and_libraries_2020/linux/mkl
    ```
-3. 
+3. Install python dependencies
+   ```
+   pip install --no-cache-dir mpi4py
+   pip install setuptools wheel scikit-build cmake  ninja numpy f90wrap
+   ```
+   
+
+### Compile 
+1. Install python dependenciesCopy the relevant cmake config file from `cmake/machines` folder.
+   ```
+   cp cmake/machines/pppl_intel.json cmake_config_file.json
+   ```
+  
+2. Build the python wheel
+   ```
+   python setup.py bdist_wheel
+   ```
+   
+3. Install the built wheel
+   ```
+   pip install dist/*.whl
+   ```
+
+### Test
+1. Load installed vmec package
+   ```
+   python -c "import vmec; print('success')"
+   ```
 
 
