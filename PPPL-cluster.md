@@ -1,0 +1,29 @@
+This Wiki page documents the steps to install VMEC2000 and simsoopt on PPPL cluster
+
+## Conda virtual environment
+1. Load conda module
+   ```
+   module load anaconda
+   ```
+2. Create a conda virtual environment with python version 3.9. Let us call it `sims_int_py39` indicating that we are using python 3.9 and intel compiler.
+   ```
+   conda create -n sims_int_py39 python=3.9
+   ```
+3. Activate the newly created virtual environment
+   ```
+   conda activate sims_int_py39
+   ```
+## Intel Compiler
+### Dependencies
+1. Load all the required compilers and libraries by running
+   ```
+   module load intel openmpi szip netcdf-c netcdf-fortran
+   ``` 
+   The above command also load Intel MKL, which can be found running `echo $MKLROOT`. This should show MKLROOT as `/usr/pppl/intel/2019.u3/compilers_and_libraries/linux/mkl/`
+2. We use MKL supplied with a different version of intel compiler to use scalapack and blacs supplied with MKL. 
+   ```
+   export MKLROOT=/usr/pppl/intel/2020.u1/compilers_and_libraries_2020/linux/mkl
+   ```
+3. 
+
+
