@@ -34,7 +34,12 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    ```
    
 
-### Compile 
+### Download and Compile
+0. Download the package
+   ```
+   git clone https://github.com/hiddenSymmetries/VMEC2000.git
+   cd VMEC2000
+   ``` 
 1. Install python dependenciesCopy the relevant cmake config file from `cmake/machines` folder.
    ```
    cp cmake/machines/pppl_intel.json cmake_config_file.json
