@@ -1,7 +1,11 @@
 This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL cluster
 
 # VMEC 
-
+0. Download the package
+   ```
+   git clone https://github.com/hiddenSymmetries/VMEC2000.git
+   cd VMEC2000
+   ``` 
 ## Conda virtual environment
 1. Load conda module
    ```
@@ -16,8 +20,10 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    conda activate sims_int_py39
    ```
 
-## Intel Compiler
-### Dependencies
+
+## Dependencies
+
+### Intel Compiler
 1. Load all the required compilers and libraries by running
    ```
    module load intel openmpi szip netcdf-c netcdf-fortran
@@ -27,36 +33,12 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    ```
    export MKLROOT=/usr/pppl/intel/2020.u1/compilers_and_libraries_2020/linux/mkl
    ```
-3. Install python dependencies
-   ```
-   pip install --no-cache-dir mpi4py
-   pip install setuptools wheel scikit-build cmake  ninja numpy f90wrap
-   ```
-   
-
-### Download and Compile
-0. Download the package
-   ```
-   git clone https://github.com/hiddenSymmetries/VMEC2000.git
-   cd VMEC2000
-   ``` 
-1. Copy the relevant cmake config file from `cmake/machines` folder.
+3.  Copy the relevant cmake config file from `cmake/machines` folder.
    ```
    cp cmake/machines/pppl_intel.json cmake_config_file.json
    ```
   
-2. Build the python wheel
-   ```
-   python setup.py bdist_wheel
-   ```
-   
-3. Install the built wheel
-   ```
-   pip install dist/*.whl
-   ```
-
-## GCC compilers
-### Dependencies
+### GCC compilers
 1. Load all the required compilers and libraries by running
    ```
    module load gcc openmpi blacs scalapack szip netcdf-c netcdf-fortran
@@ -65,23 +47,19 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
 2. We use Intel MKL supplied with a 2019 version of intel compiler. But we don't have to load intel compilers. We need to populate the MKLROOT environment variable.
    ```
    export MKLROOT=/usr/pppl/intel/2019.u3/compilers_and_libraries/linux/mkl
+   ``` 
+3. Copy the relevant cmake config file from `cmake/machines` folder.
    ```
-3. Install python dependencies
+   cp cmake/machines/pppl_gcc.json cmake_config_file.json
+   ```
+  
+
+## Compile, and test
+
+1. First, install python dependencies
    ```
    pip install --no-cache-dir mpi4py
    pip install setuptools wheel scikit-build cmake  ninja numpy f90wrap
-   ```
-   
-
-### Download and Compile
-0. Download the package
-   ```
-   git clone https://github.com/hiddenSymmetries/VMEC2000.git
-   cd VMEC2000
-   ``` 
-1. Copy the relevant cmake config file from `cmake/machines` folder.
-   ```
-   cp cmake/machines/pppl_gcc.json cmake_config_file.json
    ```
   
 2. Build the python wheel
@@ -94,13 +72,11 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    pip install dist/*.whl
    ```
 
-
-## Test
-1. Load installed vmec package
+4. Test the installation by loading the installed `vmec` package
    ```
    python -c "import vmec; print('Success!')"
    ```
-   If vmec is successfully installed, the above command should print `Success!`.
+   If `vmec` is successfully installed, the above command should print `Success!`.
 
 
 # SIMSOPT
