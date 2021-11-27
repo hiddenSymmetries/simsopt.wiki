@@ -90,6 +90,7 @@ Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compile
 
 ## SIMSOPT
 For installing simsopt, follow all the steps related to loading modules and activating the conda virtual environment if not done already. We are going to use gcc to compile simsopt.
+
 0. If still in VMEC folder, move out of the VMEC folder and download the `simsopt` package
    ```
    git clone https://github.com/hiddenSymmetries/simsopt.git
