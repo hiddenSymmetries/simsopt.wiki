@@ -52,10 +52,10 @@ Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compile
    ```
    module load gcc openmpi blacs scalapack szip netcdf-c netcdf-fortran
    ``` 
-   The above command does not load Intel MKL. When compared to the corresponding step associated with intel compiler, we are loading `scalapack` and `blacs` libraries compiled with gcc. 
-2. We use Intel MKL supplied with a 2019 version of intel compiler. But we don't have to load intel compilers. We need to populate the MKLROOT environment variable.
+   When compared to the corresponding step associated with intel compiler, we are loading default `scalapack` and `blacs` libraries from netlib.org compiled with gcc. scalapack and blacs require linear algebra math libraries. 
+2. We use Intel MKL supplied with a 2019 version of intel compiler for the math libraries. But we don't have to load intel compilers. We only need to populate the MKLROOT environment variable.
    ```
-   export MKLROOT=/usr/pppl/intel/2019.u3/compilers_and_libraries/linux/mkl
+   export MKLROOT=/usr/pppl/intel/2019.u3/mkl
    ``` 
 3. Copy the relevant cmake config file from `cmake/machines` folder.
    ```
