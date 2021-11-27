@@ -104,10 +104,11 @@ For installing simsopt, follow all the steps related to loading modules and acti
    ```
    python setup.py bdist_wheel
    ```
-3. Install the built wheel. Make sure there is only one file in `dist` folder.
+3. The wheel built with the above command resides in `dist` folder. Make sure there is only one file in `dist` folder. However it is not a strict requirement. Install the newly built wheel by running 
    ```
    pip install dist/simsopt*.whl
    ```
+   This command assumes there is only one file with `whl` extension in the `dist` folder. If there are multiple `whl` files, specify the full name of the `whl` file.
 
 # Python venv
 
