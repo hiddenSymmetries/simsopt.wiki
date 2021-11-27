@@ -12,13 +12,13 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    ```
    module load anaconda
    ```
-2. Create a conda virtual environment with python version 3.9. Let us call it `sims_int_py39` indicating that we are using python 3.9 and intel compiler.
+2. Create a conda virtual environment with python version 3.9. Let us call it `sims_gcc_py39` indicating that we are using python 3.9 and gcc compiler.
    ```
-   conda create -n sims_int_py39 python=3.9
+   conda create -n sims_gcc_py39 python=3.9
    ```
 3. Activate the newly created virtual environment
    ```
-   conda activate sims_int_py39
+   conda activate sims_gcc_py39
    ```
 
 
@@ -29,7 +29,7 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
 ---
 **NOTE**
 
-Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compiler for VMEC if you intend to use VMEC without simsopt.
+Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compiler for VMEC only if you intend to use VMEC without simsopt.
 
 ---
 
