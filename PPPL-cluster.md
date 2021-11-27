@@ -96,7 +96,7 @@ For installing simsopt, follow all the steps related to loading modules and acti
    git clone https://github.com/hiddenSymmetries/simsopt.git
    cd simsopt
    ``` 
-1. Instead of using pip to compile and install simsopt in one step, we use two steps for conda virtual environemnts. Fir install all the required build dependencies specified in `pyproject.toml` manually
+1. Instead of using pip to compile and install simsopt in one step, we use two steps for conda virtual environemnts. First install all the required build dependencies specified in `pyproject.toml` manually.
    ```
    pip install setuptools>=45 wheel numpy cmake ninja setuptools_scm[toml]>=6.0
    ```
