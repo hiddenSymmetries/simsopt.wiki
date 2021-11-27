@@ -1,12 +1,13 @@
-This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL cluster
+This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL cluster using virtual environments from conda and python venv packages.
 
-# VMEC 
+# Conda
+## VMEC 
 0. Download the package
    ```
    git clone https://github.com/hiddenSymmetries/VMEC2000.git
    cd VMEC2000
    ``` 
-## Conda virtual environment
+### Conda virtual environment
 1. Load conda module
    ```
    module load anaconda
@@ -21,9 +22,17 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    ```
 
 
-## Dependencies
+### Dependencies
 
-### Intel Compiler
+#### Intel Compiler
+
+---
+**NOTE**
+
+Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compiler for VMEC if you intend to use VMEC without simsopt.
+
+---
+
 1. Load all the required compilers and libraries by running
    ```
    module load intel openmpi szip netcdf-c netcdf-fortran
@@ -38,7 +47,7 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    cp cmake/machines/pppl_intel.json cmake_config_file.json
    ```
   
-### GCC compilers
+#### GCC compilers
 1. Load all the required compilers and libraries by running
    ```
    module load gcc openmpi blacs scalapack szip netcdf-c netcdf-fortran
@@ -54,7 +63,7 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    ```
   
 
-## Compile, and test
+### Compile, and test
 
 1. First, install python dependencies
    ```
@@ -79,8 +88,29 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
    If `vmec` is successfully installed, the above command should print `Success!`.
 
 
-# SIMSOPT
+## SIMSOPT
+For installing simsopt, follow all the steps related to loading modules and activating the conda virtual environment if not done already. We are going to use gcc to compile simsopt.
+0. If still in VMEC folder, move out of the VMEC folder and download the `simsopt` package
+   ```
+   git clone https://github.com/hiddenSymmetries/simsopt.git
+   cd simsopt
+   ``` 
+1. Instead of using pip to compile and install simsopt in one step, we use two steps for conda virtual environemnts. Fir install all the required build dependencies specified in `pyproject.toml` manually
+   ```
+   pip install setuptools>=45 wheel numpy cmake ninja setuptools_scm[toml]>=6.0
+   ```
+2. Then build the simsopt wheel. If simsopt wheels are built before, delete them by deleting the `build` and `dist` folders.
+   ```
+   python setup.py bdist_wheel
+   ```
+3. Install the built wheel. Make sure there is only one file in `dist` folder.
+   ```
+   pip install dist/simsopt*.whl
+   ```
+
+# Python venv
 
 Coming soon...
+   
 
 
