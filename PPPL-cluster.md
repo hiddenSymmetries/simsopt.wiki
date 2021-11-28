@@ -98,7 +98,7 @@ For installing simsopt, follow all the steps related to loading modules and acti
    ``` 
 1. Instead of using pip to compile and install simsopt in one step, we use two steps for conda virtual environemnts. First install all the required build dependencies specified in `pyproject.toml` manually.
    ```
-   pip install setuptools>=45 wheel numpy cmake ninja setuptools_scm[toml]>=6.0
+   pip install "setuptools>=45" wheel numpy cmake ninja "setuptools_scm[toml]>=6.0"
    ```
 2. Then build the simsopt wheel. If simsopt wheels are built before, delete them by deleting the `build` and `dist` folders. Before building the wheel, set the environment variable CI to True. This reduces the optimization level because PPPL cluster has heterogenous hardware and we want the compiled code to work on all nodes.
    ```
