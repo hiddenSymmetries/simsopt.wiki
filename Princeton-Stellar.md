@@ -13,11 +13,17 @@ This page provides steps to install VMEC and simsopt on Princeton University's *
    ```
    conda activate sims_gcc_py39
    ```
-4. We need to delete a couple of libraries that come with anaconda and clash with system libraries. First find out the location of the sims_gcc_py39 virtual environment, by typing `which python`. The output should be `<VE_ROOT>/bin/python`. Then issue the below commands
+4. We need to delete a couple of libraries that come with anaconda and clash with system libraries. First find out the location of the sims_gcc_py39 virtual environment, by typing `which python`. The output should be of type `<VE_ROOT>/bin/python`, where `<VE_ROOT>` denotes the root directory of the virtual environment. Then issue the below commands
    ```
    rm <VE_ROOT>/lib/libcrypto.*
    rm <VE_ROOT>/lib/libssl.*
    ```
+   ---
+   **NOTE**
+ 
+   Do not forget to substitute `<VE_ROOT>` with the root directory of the virtual environment.
+   
+   ---
 
 ## VMEC 
 0. Download the package
