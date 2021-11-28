@@ -120,12 +120,12 @@ Here we use the virtual environment manager `venv` supplied with python. One dra
    ```
    module load python/3.9.4
    ``` 
----
-**NOTE**
+   ---
+   **NOTE**
 
-`python` refers to system python. When the python module is loaded, only python3 is activated.
+   `python` refers to system python. When the python module is loaded, only python3 is activated.
 
----
+   ---
 2. Create a virtual environment. Lets call it `sims_gcc_py39`. We create it under `~/venv` folder, where `~` refers to your home directory.
    ```
    python3 -m venv ~/venv/sims_gcc_py39
