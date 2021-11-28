@@ -112,7 +112,86 @@ For installing simsopt, follow all the steps related to loading modules and acti
 
 # Python venv
 
-Coming soon...
+Here we use the virtual environment manager `venv` supplied with python. One drawback of this approach is you can not choose a different version of python other than the installed python. Luckily, different versions of python are available via python modules. For this exercise, we are using python v3.9.4 installed on PPPL cluster and gcc compilers. Python v3.8 and v3.7 are also available on the cluster.
+
+## Python Virtual Environment
+1. Load the required python module.
+   ```
+   module load python/3.9.4
+   ``` 
+---
+**NOTE**
+
+`python` refers to system python. When the python module is loaded, only python3 is activated.
+
+---
+2. Create a virtual environment. Lets call it `sims_gcc_py39`. We create it under `~/venv` folder, where `~` refers to your home directory.
+   ```
+   python3 -m venv ~/venv/sims_gcc_py39
+   ```
+3. Activate the virtual environment
+   ```
+   . ~/venv/sims_gcc_py39/bin/activate
+   ```
+   Now, `which python` or `which python3` should both refer to `~/venv/sims_gcc_py39/bin/` folder.
+4. Upgrade the pip module
+   ```
+   python -m pip install --upgrade pip
+   ```
+   If `which pip` points to `~/venv/sims_gcc_py39/bin/`, you could use `pip` command directly. Otherwise, use pip using the command `python -m pip`. All the steps below use `python -m pip ...` for reliability.
+
+## VMEC
+
+0. Download the package
+   ```
+   git clone https://github.com/hiddenSymmetries/VMEC2000.git
+   cd VMEC2000
+   ``` 
+1. Load all the required compilers and libraries by running
+   ```
+   module load gcc openmpi blacs scalapack szip netcdf-c netcdf-fortran
+   ``` 
+   We are loading default `scalapack` and `blacs` libraries from netlib.org compiled with gcc. scalapack and blacs require linear algebra math libraries. 
+2. We use Intel MKL supplied with a 2019 version of intel compiler for the math libraries. But we don't have to load intel compiler module. We only need to populate the MKLROOT environment variable.
+   ```
+   export MKLROOT=/usr/pppl/intel/2019.u3/mkl
+   ``` 
+3. Copy the relevant cmake config file from `cmake/machines` folder.
+   ```
+   cp cmake/machines/pppl_gcc.json cmake_config_file.json
+   ```
+4. Install mpi4py package manually with fresh compilation.
+   ```
+   python -m pip install --no-cache-dir mpi4py
+   ```
+  
+5. Here we use only one command to install vmec python extension.
+   ```
+   python -m pip install .
+   ```
+6. Test the installation by loading the installed `vmec` package
+   ```
+   python -c "import vmec; print('Success!')"
+   ```
+   If `vmec` is successfully installed, the above command should print `Success!`.
+
+## SIMSOPT
+
+1. If still in VMEC folder, move out of the VMEC folder and download the `simsopt` package
+   ```
+   cd ..
+   git clone https://github.com/hiddenSymmetries/simsopt.git
+   cd simsopt
+   ``` 
+2. Again we use pip to compile and install simsopt in one step.
+   ```
+   python -m pip install .
+   ```
+3. Test the installation
+   ```
+   python -c "import simsopt; print('Success!')"
+   ```
+   If `simsopt` is successfully installed, the above command should print `Success!`.
    
 
 
