@@ -100,8 +100,9 @@ For installing simsopt, follow all the steps related to loading modules and acti
    ```
    pip install setuptools>=45 wheel numpy cmake ninja setuptools_scm[toml]>=6.0
    ```
-2. Then build the simsopt wheel. If simsopt wheels are built before, delete them by deleting the `build` and `dist` folders.
+2. Then build the simsopt wheel. If simsopt wheels are built before, delete them by deleting the `build` and `dist` folders. Before building the wheel, set the environment variable CI to True. This reduces the optimization level because PPPL cluster has heterogenous hardware and we want the compiled code to work on all nodes.
    ```
+   export CI=True
    python setup.py bdist_wheel
    ```
 3. The wheel built with the above command resides in `dist` folder. Make sure there is only one file in `dist` folder. However it is not a strict requirement. Install the newly built wheel by running 
@@ -185,6 +186,7 @@ Here we use the virtual environment manager `venv` supplied with python. One dra
    ``` 
 2. Again we use pip to compile and install simsopt in one step.
    ```
+   export CI=True
    python -m pip install .
    ```
 3. Test the installation
