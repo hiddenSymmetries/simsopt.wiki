@@ -10,7 +10,7 @@ This Wiki page documents the steps to install VMEC2000 and simsopt on PPPL clust
 ### Conda virtual environment
 1. Load conda module
    ```
-   module load anaconda
+   module load anaconda3
    ```
 2. Create a conda virtual environment with python version 3.9. Let us call it `sims_gcc_py39` indicating that we are using python 3.9 and gcc compiler.
    ```
@@ -83,7 +83,7 @@ Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compile
 
 4. Test the installation by loading the installed `vmec` package
    ```
-   python -c "import vmec; print('Success!')"
+   python -c "import vmec; print('Success')"
    ```
    If `vmec` is successfully installed, the above command should print `Success!`.
 
@@ -172,9 +172,9 @@ Here we use the virtual environment manager `venv` supplied with python. One dra
    ```
 6. Test the installation by loading the installed `vmec` package
    ```
-   python -c "import vmec; print('Success!')"
+   python -c "import vmec; print('Success')"
    ```
-   If `vmec` is successfully installed, the above command should print `Success!`.
+   If `vmec` is successfully installed, the above command should print `Success`.
 
 ## SIMSOPT
 
@@ -191,9 +191,9 @@ Here we use the virtual environment manager `venv` supplied with python. One dra
    ```
 3. Test the installation
    ```
-   python -c "import simsopt; print('Success!')"
+   python -c "import simsopt; print('Success')"
    ```
-   If `simsopt` is successfully installed, the above command should print `Success!`.
+   If `simsopt` is successfully installed, the above command should print `Success`.
    
 
 
