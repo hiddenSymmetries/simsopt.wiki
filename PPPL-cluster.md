@@ -85,7 +85,7 @@ Simsopt does not compile with intel compilers on PPPL cluster. Use Intel compile
    ```
    python -c "import vmec; print('Success')"
    ```
-   If `vmec` is successfully installed, the above command should print `Success!`.
+   If `vmec` is successfully installed, the above command should print `Success`.
 
 
 ## SIMSOPT
