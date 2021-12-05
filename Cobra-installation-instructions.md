@@ -63,18 +63,20 @@ CC=icc CXX=icpc pip install -v -e .
 ~~~~
 (The `-v` flag causes more diagnostic output to be printed, and the `-e` flag makes the installation "editable", so changes you make to the python source will be immediately reflected in the installed simsopt module.) It will take a minute to compile the compiled parts of simsopt. Warnings about `unknown option '-ffp-contract=fast'` can be ignored. If anything goes wrong, it is sometimes necessary to delete the `build` directory before trying again, to ensure a clean build.
 
-At this point, simsopt should be installed.
-
-Note that on Cobra, simsopt modules can only be imported in python from a compute node (either via a batch script or using `srun` in an [interactive session](https://docs.mpcdf.mpg.de/doc/computing/cobra-user-guide.html#interactive-debug-runs)), not from a login node. The reason is that Cobra does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
+At this point, simsopt should be installed. To check the installation, you can try the following:
+~~~~
+python -c "import simsopt; print(simsopt.__version__)"
+~~~~
+Note that on Cobra, simsopt modules that use MPI can only be imported in python from a compute node (either via a batch script or using `srun` in an [interactive session](https://docs.mpcdf.mpg.de/doc/computing/cobra-user-guide.html#interactive-debug-runs)), not from a login node. The reason is that Cobra does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
 ~~~~
 Abort(1091087) on node 0 (rank 0 in comm 0): Fatal error in PMPI_Init_thread: Other MPI error, error stack:
 MPIR_Init_thread(136): 
 MPID_Init(950).......: 
 MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
 ~~~~
-To check the installation, you can log in to `cobra-i.mpcdf.mpg.de` (`cobra03-cobra06`) and try the following:
+To check simsopt components that use MPI, you can log in to `cobra-i.mpcdf.mpg.de` (`cobra03-cobra06`) and try something like the following:
 ~~~~
-srun -n 1 -p interactive python -c "import vmec; print('success')"
+srun -n 1 -p interactive python -c "import simsopt.util.mpi; print('success')"
 ~~~~
 
 If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here.
