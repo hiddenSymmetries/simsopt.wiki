@@ -88,6 +88,59 @@ and, once the interactive session begins, try something like the following:
 
     srun python -c "import simsopt.util.mpi; print('success')"
 
+If you wish to use VMEC with simsopt, you must install the python-wrapped VMEC from source. (A pre-compiled VMEC module is not yet available.) To do this, we need a `netcdf` module loaded, which in turn requires an `hdf5` module; either the serial or parallel versions of `hdf5`/`netcdf` should work. For the instructions here, the following module commands were used:
+
+~~~~
+module swap craype-haswell craype-mic-knl
+module load cray-hdf5-parallel cray-netcdf-hdf5parallel python cmake
+~~~~
+
+which resulted in the following modules being loaded:
+
+~~~~
+Currently Loaded Modulefiles:
+  1) modules/3.2.11.4                                 14) job/2.2.4-7.0.1.1_3.55__g36b56f4.ari
+  2) altd/2.0                                         15) dvs/2.12_2.2.167-7.0.1.1_17.11__ge473d3a2
+  3) darshan/3.2.1                                    16) alps/6.6.58-7.0.1.1_6.30__g437d88db.ari
+  4) craype-network-aries                             17) rca/2.2.20-7.0.1.1_4.74__g8e3fb5b.ari
+  5) intel/19.0.3.199                                 18) atp/2.1.3
+  6) craype/2.6.2                                     19) PrgEnv-intel/6.0.5
+  7) cray-libsci/19.06.1                              20) craype-mic-knl
+  8) udreg/2.3.2-7.0.1.1_3.61__g8175d3d.ari           21) cray-mpich/7.7.10
+  9) ugni/6.0.14.0-7.0.1.1_7.63__ge78e5b0.ari         22) craype-hugepages2M
+ 10) pmi/5.0.14                                       23) cray-hdf5-parallel/1.10.5.2
+ 11) dmapp/7.1.1-7.0.1.1_4.72__g38cf134.ari           24) cray-netcdf-hdf5parallel/4.6.3.2
+ 12) gni-headers/5.0.12.0-7.0.1.1_6.46__g3b1768f.ari  25) python/3.8-anaconda-2020.11
+ 13) xpmem/2.2.20-7.0.1.1_4.28__g0475745.ari          26) cmake/3.21.3
+~~~~
+
+Next, the VMEC module requires our fork of the `f90wrap` package, which is installed using
+
+    pip install -U git+https://github.com/zhucaoxiang/f90wrap
+
+Next, navigate to where you wish to install the VMEC2000 repository (e.g. your home directory) and then clone the repository using
+
+    git clone https://github.com/hiddenSymmetries/VMEC2000.git
+
+Change into the `VMEC2000` directory. Copy the file `cmake/machines/cori_intel.json` on top of the file `cmake_config_file.json`, replacing it. The file `cmake_config_file.json` should now read
+
+~~~~
+{
+    "cmake_args": [
+           "-DNETCDF_INC_PATH=/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0/include",
+           "-DNETCDF_LIB_PATH=/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0/lib",
+           "-DSCALAPACK_LIB_DIR=/opt/intel/compilers_and_libraries_2019.3.199/linux/mkl/lib/intel64",
+           "-DBLACS_LIB_DIR=/opt/intel/compilers_and_libraries_2019.3.199/linux/mkl/lib/intel64",
+           "-DSCALAPACK_LIB_NAME=mkl_scalapack_lp64",
+           "-DBLACS_LIB_NAME=mkl_blacs_openmpi_lp64",
+           "-DCMAKE_C_COMPILER=cc",
+           "-DCMAKE_CXX_COMPILER=CC",
+           "-DCMAKE_Fortran_COMPILER=ftn",
+           "-DBLA_VENDOR=Intel10_64lp"]
+}
+~~~~
+If any problems arise during compilation, it is recommended to run `rm _skbuild` to delete temporary files from earlier unsuccessful installation attempts.
+
 Finally, if you wish to use the `booz_xform` module, it can be installed using
 
     pip install –no-cache-dir booz_xform
