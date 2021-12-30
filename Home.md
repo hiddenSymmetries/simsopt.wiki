@@ -1,1 +1,1 @@
-Welcome to the simsopt wiki!
+This wiki contains specific instructions for installing simsopt on several computing systems. Feel free to edit these instructions if you believe they should be updated. For general installation instructions, see [the main simsopt documentation](https://simsopt.readthedocs.io/en/latest/installation.html).
