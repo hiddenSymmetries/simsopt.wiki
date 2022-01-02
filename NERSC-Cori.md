@@ -139,6 +139,8 @@ Change into the `VMEC2000` directory. Copy the file `cmake/machines/cori_intel.j
            "-DBLA_VENDOR=Intel10_64lp"]
 }
 ~~~~
+**Presently `pip install .` is failing with an error that no fortran compiler can be found. We need to fix this.**
+
 If any problems arise during compilation, it is recommended to run `rm _skbuild` to delete temporary files from earlier unsuccessful installation attempts.
 
 Finally, if you wish to use the `booz_xform` module, it can be installed using
