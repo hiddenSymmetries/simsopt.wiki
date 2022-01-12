@@ -2,19 +2,19 @@ If you plan to use simsopt in your own scripts without editing simsopt itself, y
 
 [NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) describes several approaches for using python. "Option 2" will be used here. We will use the `conda` package manager to install many of the required packages.
 
+These instructions were current as of January 12 2022. 
 
-# Installing pre-compiled binary package with conda
 
-These instructions worked as of January 2022. 
+# Setting up a conda virtual environment
 
 First, load one of the `python/3.x` modules, e.g. `module load python`. When writing up these instructions, the module `python/3.8-anaconda-2020.11` was used. 
 
 Next, create a conda virtual environment using
 
-    conda create -n 20211230-01-simsoptFromConda
-    source activate 20211230-01-simsoptFromConda
+    conda create -n 20220112-01-simsoptFromConda
+    source activate 20220112-01-simsoptFromConda
 
-Here, `20211230-01-simsoptFromConda` is a name we are giving to the virtual environment, and you can replace this string with another name of your choice if you like. In the second line above, note that [NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) recommends using `source activate` instead of `conda activate`.
+Here, `20220112-01-simsoptFromConda` is a name we are giving to the virtual environment, and you can replace this string with another name of your choice if you like. In the second line above, note that [NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) recommends using `source activate` instead of `conda activate`.
 
 Conda can install packages from several "channels". We want to have conda use the `default` channel with highest priority, then use the `conda-forge` channel with lower priority. To add `conda-forge` with lower priority, enter
 
@@ -23,8 +23,8 @@ Conda can install packages from several "channels". We want to have conda use th
 To confirm the channels that conda will use and their order of priority, enter `conda info`. The result should look like this:
 
 ~~~~
-     active environment : 20211230-01-simsoptFromConda
-    active env location : /global/homes/l/landrema/.conda/envs/20211230-01-simsoptFromConda
+     active environment : 20220112-01-simsoptFromConda
+    active env location : /global/homes/l/landrema/.conda/envs/20220112-01-simsoptFromConda
             shell level : 1
        user config file : /global/homes/l/landrema/.condarc
  populated config files : /global/homes/l/landrema/.condarc
@@ -54,7 +54,10 @@ To confirm the channels that conda will use and their order of priority, enter `
 
 Note that in the `channel URLs` section, the `repo.anaconda.com` lines (which represent the `default` channel) appear above the `conda.anaconda.org/conda-forge` lines, indicating that `conda-forge` has lower priority. If you have previously added the `conda-forge` channel with higher priority than `default`, you can remove it using `conda config --remove channels conda-forge` before `conda config --append channels conda-forge`
 
-Finally, we install simsopt using
+
+# Installing pre-compiled simsopt binary package with conda
+
+We can install simsopt using
 
     conda install -c hiddensymmetries simsopt
 
@@ -65,6 +68,28 @@ Simsopt should now be installed. You can confirm using
     python -c "import simsopt; print(simsopt.__version__, 'Success')"
 
 If you do not need VMEC and MPI (for instance if you are doing stage-2 coil optimization), then you can stop here.
+
+
+# Installing simsopt from source
+
+If you wish to edit and develop the simsopt source code, you should install simsopt from source. To do this, we first install some packages that simsopt depends on:
+
+    conda install python numpy scipy cmake ninja pybind11 jax jaxlib scikit-build matplotlib monty nptyping Deprecated randomgen ruamel.yaml sympy h5py f90nml pyevtk setuptools_scm
+
+Press enter when you are asked if you wish to proceed; installation will take about a minute. Now, navigate to where you wish to install the `simsopt` repository (e.g. your home directory) and then clone the repository using
+
+    git clone https://github.com/hiddenSymmetries/simsopt.git
+
+Enter the directory with `cd simsopt`. Now we compile and install the code using
+
+    python setup.py develop
+
+This performs an "editable" install, so any changes you make to the python source are immediately reflected when you import simsopt from any directory. However, if you make changes to the C++ source, you must re-run `python setup.py develop` before those changes take effect. Note that the compiled code is put in the `build` directory, so if you wish to do a clean build, you can delete this directory with `rm -r build` before running `python setup.py develop`.
+
+If you do not need VMEC and MPI (for instance if you are doing stage-2 coil optimization), then you can stop here.
+
+
+# MPI
 
 To use MPI with simsopt, we must build `mpi4py` using the system's MPI. To do this, run
 
@@ -88,11 +113,14 @@ and, once the interactive session begins, try something like the following:
 
     srun python -c "import simsopt.util.mpi; print('success')"
 
-If you wish to use VMEC with simsopt, you must install the python-wrapped VMEC from source. (A pre-compiled VMEC module is not yet available.) To do this, we need a `netcdf` module loaded; either the serial or parallel version should work. We also need a `cmake` module. It is also necessary to unload the default module `craype-hugepages2M`, which is [known to cause problems for python](https://docs.nersc.gov/development/languages/python/faq-troubleshooting/#break-adjusted-to-free-malloc-space). For the instructions here, the following module commands were used:
+
+# VMEC
+
+If you wish to use VMEC with simsopt, you must install the python-wrapped VMEC from source. (A pre-compiled VMEC module is not yet available.) To do this, we need a `netcdf` module loaded; either the serial or parallel version should work. We also need a `cmake` module. It is also necessary to unload the default module `craype-hugepages2M`, which is [known to cause problems for python](https://docs.nersc.gov/development/languages/python/faq-troubleshooting/#break-adjusted-to-free-malloc-space). For the instructions here, the following module commands were used (in addition to the earlier `module load python`):
 
 ~~~~
 module unload craype-hugepages2M
-module load python cray-netcdf-hdf5parallel cmake
+module load cray-netcdf-hdf5parallel cmake
 ~~~~
 
 which resulted in the following modules being loaded:
@@ -113,11 +141,11 @@ Currently Loaded Modulefiles:
  12) gni-headers/5.0.12.0-7.0.1.1_6.46__g3b1768f.ari  24) cmake/3.21.3
 ~~~~
 
-Next, we must install a few packages that the vmec module depends on:
+Next, you must install a few additional packages that the vmec module depends on:
 
     pip install scikit-build f90wrap ninja
 
-Next, navigate to where you wish to install the VMEC2000 repository (e.g. your home directory) and then clone the repository using
+(It is better to install `f90wrap` with `pip` than `conda` since if it is installed with `conda`, lower performance blas/lapack libraries are used for every package in the conda environment, such as numpy.) Next, navigate to where you wish to install the VMEC2000 repository (e.g. your home directory) and then clone the repository using
 
     git clone https://github.com/hiddenSymmetries/VMEC2000.git
 
@@ -142,9 +170,9 @@ Now you can build and install the vmec python module by running
 
 If any problems arise during compilation, it is recommended to run `rm _skbuild` to delete temporary files from earlier unsuccessful installation attempts.
 
-Finally, if you wish to use the `booz_xform` module, it can be installed using
+# booz_xform
+
+If you wish to use the `booz_xform` module, it can be installed using
 
     pip install –no-cache-dir booz_xform
 
-
-# Installing from source
