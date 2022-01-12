@@ -174,5 +174,5 @@ If any problems arise during compilation, it is recommended to run `rm _skbuild`
 
 If you wish to use the `booz_xform` module, it can be installed using
 
-    pip install –no-cache-dir booz_xform
+    pip install --no-cache-dir booz_xform
 
