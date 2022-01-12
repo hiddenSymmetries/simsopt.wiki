@@ -18,11 +18,16 @@ dependencies:
   - jaxlib
   - scikit-build
   - matplotlib
+  - monty
   - nptyping
   - Deprecated
+  - randomgen
+  - ruamel.yaml
   - sympy
   - h5py
   - f90nml
+  - pyevtk
+  - setuptools_scm
 ~~~~
 Now run
 ~~~~
