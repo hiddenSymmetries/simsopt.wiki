@@ -12,9 +12,9 @@ First, load one of the `python/3.x` modules, e.g. `module load python`. When wri
 Next, create a conda virtual environment using
 
     conda create -n 20220112-01-simsoptFromConda
-    source activate 20220112-01-simsoptFromConda
+    conda activate 20220112-01-simsoptFromConda
 
-Here, `20220112-01-simsoptFromConda` is a name we are giving to the virtual environment, and you can replace this string with another name of your choice if you like. In the second line above, note that [NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) recommends using `source activate` instead of `conda activate`.
+Here, `20220112-01-simsoptFromConda` is a name we are giving to the virtual environment, and you can replace this string with another name of your choice if you like.
 
 Conda can install packages from several "channels". We want to have conda use the `default` channel with highest priority, then use the `conda-forge` channel with lower priority. To add `conda-forge` with lower priority, enter
 
