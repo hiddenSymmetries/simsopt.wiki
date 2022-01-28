@@ -1,12 +1,126 @@
-If you plan to use simsopt in your own scripts without editing simsopt itself, you can install a pre-compiled binary package. If however you plan to edit simsopt itself, you should install from source.
+There are several ways to use simsopt on Cori. If you plan to use simsopt in your own driver scripts without editing simsopt itself, you can either use the Shifter container (typically the easiest approach) or install a pre-compiled binary package. If however you plan to edit simsopt itself, you should install from source.
 
-[NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) describes several approaches for using python. "Option 2" will be used here. We will use the `conda` package manager to install many of the required packages.
+[NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) describes several approaches for using python. "Option 3" is discussed in the Shifter section below, and "Option 2" will be used in the later sections. For the later sections we will use the `conda` package manager to install many of the required packages.
 
-These instructions were current as of January 12 2022. 
+These instructions were current as of January 28 2022. 
+
+
+# Shifter container
+
+[Shifter](https://docs.nersc.gov/development/shifter/) is a "container" technology 
+that allows you to use simsopt, VMEC, and SPEC at NERSC without compiling any code. Shifter was
+developed at NERSC to circumvent the security
+issues associated with Docker containers. Shifter allows to you use
+the simsopt Docker image files hosted on Docker Hub.
+
+### Shifter Images
+
+Shifter converts Docker images and virtual machines into a common
+format.  After [connecting to a NERSC login node](https://docs.nersc.gov/connect/) check for the simsopt shifter
+images:
+
+    shifterimg images | grep simsopt
+
+You should see multiple images similar to
+`hiddensymmetries/simsopt:v0.7.0`. If the version you are interested
+in is not available, you can pull it by running
+
+    shifterimg -v pull docker:hiddensymmetries/simsopt:<version_no>
+
+where `<version_no>` is the version of your choice, which is
+referred to as tag in docker parlance. Once the image is pulled, the
+corresponding shifter image is made available to all users at NERSC.
+
+The `master` branch has the tag `latest`. The image shown by
+`shifterimg images` may be stale because the master branch is always
+changing.  Always re-pull the image if you want to use `master`
+branch, but keep in mind the results may not be reproducible. For
+reproducible data, users are strongly encouraged to use a container
+with specific version number.
+
+### Python executable and environment
+
+Simsopt is installed inside a python virtual environment within the
+simsopt Docker/Shifter container. On entry, the Docker container automatically
+activates the python virtual environment. However, the Shifter
+container does not run entrypoint commands unless explicitly told, so
+the virtual environment is not activated. The full path for the python
+executable installed inside the virtual environment
+`/venv/bin/python` has to be used.
+
+### Running on login nodes
+
+One can run Shifter on login nodes for small serial jobs. To run a
+simsopt python driver script (located in your usual filesystem), you
+can type
+
+    shifter --image=docker:hiddensymmetries/simsopt:latest /venv/bin/python <script_name>
+
+You can also run the simsopt Shifter container interactively, with
+
+    shifter --image=docker:hiddensymmetries/simsopt:latest /venv/bin/python
+
+to enter the python interpreter, or
+
+    shifter --image=docker:hiddensymmetries/simsopt:latest /bin/bash
+
+for a shell. In the latter scenario, even though you enter the
+container, the prompt may not change.  To check if you are inside the
+simsopt Shifter container, you can run
+
+    cat /etc/lsb-release
+
+The output should show `DISTRIB_ID=Ubuntu` along with some other lines.
+
+Please do not abuse the interactive capability by running large scale jobs on login nodes.
+
+
+### Slurm script
+
+The main reason for using Shifter is to run simsopt in parallel with
+multiple MPI processes on NERSC. Here is an example script for submitting a slurm job using the simsopt Shifter container:
+
+    #!/bin/bash
+    #SBATCH --qos=debug
+    #SBATCH --time=00:10:00
+    #SBATCH --nodes=1
+    #SBATCH --ntasks-per-node=32
+    #SBATCH --constraint=haswell
+    #SBATCH --image=hiddensymmetries/simsopt:latest
+
+    srun shifter /venv/bin/python simsopt_driver
+
+where `simsopt_driver` can be replaced with the name of your driver script.
+
+
+### Interactive session on compute nodes
+
+To use the simsopt Shifter container in an interactive session on the compute nodes, first run
+
+    salloc --constraint=haswell -N 1 -p debug --image=hiddensymmetries/simsopt:latest -t 00:30:00
+
+In the above command, the `image` option is passed to the slurm
+commands directly. The `--constraint=haswell` option means we want
+to run our job on Haswell nodes on cori. The `-N 1` option specifies
+that we want one Haswell node, `-p debug` indicates the debug queue, and
+`-t 00:30:00` specifies 30 minutes of allocation time for this job.
+After some time, resources are allocated and you can run your jobs. If
+you have navigated to a clone of the simsopt repository, you
+can run the one of the examples as
+
+    srun -n 4 shifter  /venv/bin/python examples/1_Simple/tracing_fieldline.py
+
+One cori Haswell node has 32 cores, so you can use any number up to 32
+in place of 4 in the above command.  You can also run the parallel
+unit tests by entering
+
+    srun -n 4 shifter  /venv/bin/python -m unittest discover -v -k mpi -s tests
+
 
 
 # Setting up a conda virtual environment
 
+The remainder of this document discusses ["Option 2" for using python at NERSC](https://docs.nersc.gov/development/languages/python/nersc-python/), based on a `conda` virtual environment.
 First, load one of the `python/3.x` modules, e.g. `module load python`. When writing up these instructions, the module `python/3.8-anaconda-2020.11` was used. 
 
 Next, create a conda virtual environment using
