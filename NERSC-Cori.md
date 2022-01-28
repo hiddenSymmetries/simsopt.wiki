@@ -176,3 +176,11 @@ If you wish to use the `booz_xform` module, it can be installed using
 
     pip install --no-cache-dir booz_xform
 
+
+# Troubleshooting
+
+If you get an error resembling
+
+    break adjusted to free malloc space: 0x0000010000000000 ***
+
+this means the `craype-hugepages2M` is loaded, which [interferes with the vmec python module](https://docs.nersc.gov/development/languages/python/faq-troubleshooting/#break-adjusted-to-free-malloc-space). Run `module unload craype-hugepages2M` and try again.
