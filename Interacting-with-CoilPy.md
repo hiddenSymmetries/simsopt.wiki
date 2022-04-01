@@ -1,5 +1,3 @@
-# Interacting with CoilPy
-
 Caoxiang Zhu wrote a great python package (CoilPy)[https://github.com/zhucaoxiang/CoilPy] that includes many useful functions for working with coils, reading and writing makegrid files etc.
 
 ## Reading a makegrid file via CoilPy
