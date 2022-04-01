@@ -1,8 +1,8 @@
-Caoxiang Zhu wrote a great python package (CoilPy)[https://github.com/zhucaoxiang/CoilPy] that includes many useful functions for working with coils, reading and writing makegrid files etc.
+Caoxiang Zhu wrote a great python package [CoilPy](https://github.com/zhucaoxiang/CoilPy) that includes many useful functions for working with coils, reading and writing makegrid files etc.
 
 ## Reading a makegrid file via CoilPy
 
-In order to read coils from makegrid files such as (this one)[assets/coils.w7x_std_mc_zhu] or (this one)[assets/coils.w7x_focus_mpadidar]:
+In order to read coils from makegrid files such as [this one](assets/coils.w7x_std_mc_zhu) or [this one](assets/coils.w7x_focus_mpadidar):
 
     import numpy as np
     import coilpy
