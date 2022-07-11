@@ -29,9 +29,11 @@ Much of this installation is similar to the standard Mac installation instructio
 4. Install conda. The installation instructions for doing so can be found [here]{https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html}. I used Miniconda, but presumably Anaconda will also work. 
 
 Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran the step 2 in Macports section
+
 5. Create a virtual environment named `simsopt_ve`:
     ```bash
     conda create -n <path_where_you_want_the_venv>/simsopt_ve
+
 6. Activate the virtual environment. 
     ```bash
     conda activate <path_where_you_want_the_venv>/simsopt_ve/bin/activate
