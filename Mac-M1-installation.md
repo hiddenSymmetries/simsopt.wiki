@@ -1,5 +1,5 @@
 # Mac M1 Installation Instructions
-Find below the simsopt and `VMEC` installation instructions from source onto a mac with an M1 chip. The `simsopt` installation works as of March 21 2021. **The `VMEC` installation does NOT work, although it is unclear why and where it breaks, and it seems to be very nearly working.**
+Find below the simsopt and `VMEC` installation instructions from source onto a mac with an M1 chip. The `simsopt` installation works as of March 21, 2021 and the `VMEC` installation works as of July 11, 2022.
 
 ## Simsopt installation
 
