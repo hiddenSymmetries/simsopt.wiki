@@ -24,17 +24,19 @@ Much of this installation is similar to the standard Mac installation instructio
     sudo port select --set mpi openmpi-mp-fortran
     ```
 
-## Python3 venv
+## Conda venv
+
+4. Install conda. The installation instructions for doing so can be found [here]{https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html}. I used Miniconda, but presumably Anaconda will also work. 
+
 Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran the step 2 in Macports section
-4. Create a virtual environment named `simsopt_ve` using `venv` module
+5. Create a virtual environment named `simsopt_ve`:
     ```bash
-    python3 -m venv <path_where_you_want_the_venv>/simsopt_ve
-5. Activate the virtual environment. 
+    conda create -n <path_where_you_want_the_venv>/simsopt_ve
+6. Activate the virtual environment. 
     ```bash
-    source <path_where_you_want_the_venv>/simsopt_ve/bin/activate
+    conda activate <path_where_you_want_the_venv>/simsopt_ve/bin/activate
     ```
    After activating the virtual environment, `(simsopt_ve)` should appear in front of the command prompt.
-6. To confirm that `simsopt_ve` is activated, run `which python`, which should point to `<path_where_you_want_the_venv>/simsopt_ve/bin/python`.
 
 ## Homebrew
 7. Install homebrew by running
@@ -72,46 +74,38 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     ```
 
 ## `VMEC` installation
-**NOTE: These installation instructions do not work, but they seem to be close. One possible reason why it breaks is that `gcc9` is not available on M1 chips, and running `VMEC` with `gcc11` has not been tested.**
+13. Run the following command to set up conda properly, and install the needed packages using conda:
+```bash
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+conda install mpi4py
+conda install -c conda-forge netcdf-fortran
+conda install -c conda-forge scalapack 
+pip install mpi4py scikit-build numpy f90wrap ninja
+conda install -c conda-forge gfortran
+```
 
-1. Install various required packages using homebrew:
-    ```bash
-    brew install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas scalapack ninja netcdf mpi4py
-    ```
+14. Clone the VMEC2000 repository to your system, and navigate to that directory
+```bash
+git clone https://github.com/hiddenSymmetries/VMEC2000
+cd VMEC2000
+```
 
-2. Install the same packages (when possible) using macports (although this may not be correct), and select the proper version of mpi:
-    ```bash
-    sudo port install netcdf-fortran openblas scalapack gcc11 netcdf
-    sudo port select --set mpi mpich-mp-fortran
-    ```
+15. Navigate to the `VMEC2000` directory, and replace the contents of the `cmake_config_file.json` with
+```
+{
+    "cmake_args": [
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_CXX_COMPILER=clang",
+        "-DCMAKE_Fortran_COMPILER=mpif90",
+        "-DNETCDF_INC_PATH=opt/homebrew/opt/netcdf",
+        "-DNETCDF_LIB_PATH=opt/homebrew/opt/netcdf",
+        "-DNETCDF_I=opt/local/include/netcdf.inc"]
+}
+```
 
-3. Install various required packages with `pip` (many of these should already be handled from the `simsopt` installation)
-    ```bash
-    pip install mpi4py scikit-build numpy f90wrap ninja
-    ```
-4. Clone `VMEC2000` repository into anywhere in your file system, and navigate to that folder:
-    ```bash
-    git clone https://github.com/hiddenSymmetries/VMEC2000
-    cd VMEC2000
-    ```
-
-4. In the `Makefile` file inside the `VMEC2000` folder, replace all instances of `march=native` with `mpcu=apple-m1`.
-
-5. Change `cmake_config_file.json` to:
-    ```bash
-    {
-        "cmake_args": [
-            "-DCMAKE_C_COMPILER=clang",
-            "-DCMAKE_CXX_COMPILER=clang",
-            "-DCMAKE_Fortran_COMPILER=mpif90",
-            "-DNETCDF_INC_PATH=opt/homebrew/opt/netcdf",
-            "-DNETCDF_LIB_PATH=opt/homebrew/opt/netcdf",
-            "-DNETCDF_I=opt/local/include/netcdf.inc"]
-    }
-    ```
-
-6. Install `VMEC` by running
-    ```bash
-    python setup.py build_ext
-    python setup.py install
-    ```
+16. Install VMEC
+```bash
+python setup.py build_ext
+python setup.py install
+```
