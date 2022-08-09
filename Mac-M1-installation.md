@@ -53,7 +53,7 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
 ## OpenBLAS
 9. Install `openBLAS` by running
     ```
-    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/agood/.zprofileeval "$(/opt/homebrew/bin/brew shellenv)"
+    brew install openblas
     ```
 
 9. Set up the `openBLAS` path:
