@@ -83,7 +83,7 @@ conda config --set channel_priority strict
 conda install mpi4py
 conda install -c conda-forge netcdf-fortran
 conda install -c conda-forge scalapack 
-pip install mpi4py scikit-build numpy f90wrap ninja
+pip install mpi4py scikit-build numpy f90wrap ninja cmake
 conda install -c conda-forge gfortran
 ```
 
