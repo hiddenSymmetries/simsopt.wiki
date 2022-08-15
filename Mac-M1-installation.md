@@ -49,6 +49,7 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     ```bash
     echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/agood/.zprofile eval "$(/opt/homebrew/bin/brew shellenv)"
     ```
+Replacing ```agood``` in the above command with your cobra username.
 
 ## OpenBLAS
 9. Install `openBLAS` by running
