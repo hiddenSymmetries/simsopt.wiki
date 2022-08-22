@@ -65,7 +65,7 @@ Replacing ```agood``` in the above command with your cobra username.
 ## Simsopt
 10. Clone the `simsopt` directory anywhere in your file system, and navigate to that directory
     ```bash
-    git clone git@github.com:hiddenSymmetries/simsopt.git
+    git clone https://github.com:hiddenSymmetries/simsopt.git
     cd simsopt
     ```
 
