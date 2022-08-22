@@ -104,7 +104,8 @@ The following instructions for conda work for installing vmec also.
     ```bash
     pip install "setuptools[scm]"
     ```
-   Inside the simsopt folder, build the wheel by running
+    Recently, ```setuptools``` had a buggy update done, and it's not clear that the most recent version will work anymore. To remedy this, make sure to pip install some version <=7.0.5. I'm not sure what the syntax is for this, but I'm sure it's not too bad.
+    Inside the simsopt folder, build the wheel by running
     ```bash
     python setup.py bdist_wheel
     ```
