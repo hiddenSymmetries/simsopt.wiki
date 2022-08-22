@@ -63,7 +63,7 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
          ```
     4. If you are cloning from github
           ```bash
-          git clone git@github.com:hiddenSymmetries/simsopt.git
+          git clone https://github.com:hiddenSymmetries/simsopt.git
           cd simsopt
           ```
     4. For editable install (if you are a developer, you don't want to repeatedly reinstall simsopt after changing the source code), use the `-e` flag. Otherwise you can omit the `-e` flag.
