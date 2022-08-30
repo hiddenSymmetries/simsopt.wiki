@@ -101,9 +101,9 @@ cd VMEC2000
         "-DCMAKE_C_COMPILER=clang",
         "-DCMAKE_CXX_COMPILER=clang",
         "-DCMAKE_Fortran_COMPILER=mpif90",
-        "-DNETCDF_INC_PATH=opt/homebrew/opt/netcdf",
-        "-DNETCDF_LIB_PATH=opt/homebrew/opt/netcdf",
-        "-DNETCDF_I=opt/local/include/netcdf.inc"]
+        "-DNETCDF_INC_PATH=/opt/homebrew/opt/netcdf",
+        "-DNETCDF_LIB_PATH=/opt/homebrew/opt/netcdf",
+        "-DNETCDF_I=/opt/local/include/netcdf.inc"]
 }
 ```
 
