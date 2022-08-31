@@ -102,7 +102,7 @@ The following instructions for conda work for installing vmec also.
 
 5. Build simsopt wheel. First, manually install the build dependencies.
     ```bash
-    pip install "setuptools[scm]"
+    pip install "setuptools_scm[toml]"
     ```
     Inside the simsopt folder, build the wheel by running
     ```bash
