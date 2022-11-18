@@ -1,4 +1,4 @@
-Here, instructions are given for installing simsopt from source on the IPP cluster Cobra. These steps worked as of 17 November 2021. Similar steps should work on the IPP cluster Raven. Note that at any stage, you can run `conda list` or `pip list` to list the conda and/or python packages that are installed in your current conda virtual environment.
+Here, instructions are given for installing simsopt from source on the IPP cluster Cobra. These steps worked as of 18 November 2022. Similar steps should work on the IPP cluster Raven. Note that at any stage, you can run `conda list` or `pip list` to list the conda and/or python packages that are installed in your current conda virtual environment.
 
 First, make sure the `anaconda/3/2020.02` module is loaded. 
 
@@ -8,7 +8,7 @@ name: simsopt
 channels:
   - conda-forge
 dependencies:
-  - python
+  - python=3.10
   - numpy
   - scipy
   - cmake
