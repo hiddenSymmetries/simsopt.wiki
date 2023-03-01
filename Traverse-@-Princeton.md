@@ -32,6 +32,10 @@ Traverse has a low-endian PowerPC64 architecture. Since Github runners don't hav
    ```
    git clone https://github.com/google/jax.git
    cd jax
+   
+   # last commit of JAX that we got to work with Traverse
+   git checkout 6c08702489b33f6c51d5cf0ccadc45e997ab406e
+   
    python build/build.py --enable_cuda --cuda_path /usr/local/cuda-11.1 --cuda_version=11.1 --cudnn_version=8.0.4 --cudnn_path /usr/local/cudnn/cuda-11.1/8.0.4 --noenable_mkl_dnn --bazel_path /usr/bin/bazel --target_cpu=ppc
    pip install dist/*.whl
    pip install .
