@@ -24,7 +24,7 @@ Traverse has a low-endian PowerPC64 architecture. Since Github runners don't hav
    ```
    pip install --no-cache-dir mpi4py
    ```
-6. Jax can only be installed manually on PowerPC. The version is also not the latest, but an older one released in 2021. We also need to load CUDA modules for Jax.
+6. Jax can only be installed manually on PowerPC. The version is also not the latest, but an older one released in 2021. We also need to load CUDA modules for Jax. Credits to Rory from DESC development team.
    ```
    module load cudatoolkit/11.1 cudnn/cuda-11.1/8.0.4
    ```
