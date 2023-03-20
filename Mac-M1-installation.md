@@ -30,7 +30,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     conda install llvm-openmp numpy jax jaxlib scipy Deprecated nptyping monty ruamel.yaml sympy f90nml randomgen pyevtk
     ```
     If any of the above packages are not installable from conda, install with pip using the command `pip install <package name>`.
-7. Obtain simsopt from github.com/hiddensymmetries and then install using pip without build isolation.
+7. Obtain simsopt from github.com/hiddensymmetries.
     ```bash
     git clone git@github.com:hiddenSymmetries/simsopt.git
     ```
@@ -38,7 +38,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     ```bash
     git clone [https://github.com/hiddenSymmetries/simsopt.git](https://github.com/hiddenSymmetries/simsopt.git)
     ```
-    Switch to the simsopt folder and use pip to install simsopt from source.
+    Switch to the simsopt folder and use pip to install simsopt from source. Make sure to install without build isolation.
     ```bash
     cd simsopt
     pip install --no-build-isloation .
