@@ -30,9 +30,13 @@ The following instructions for installing simsopt with dependencies obtained fro
     conda install llvm-openmp numpy jax jaxlib scipy Deprecated nptyping monty ruamel.yaml sympy f90nml randomgen pyevtk
     ```
     If any of the above packages are not installable from conda, install with pip using the command `pip install <package name>`.
-7. Install `setuptools_scm` with pip
+7. Install build dependencies from conda
     ```bash
-    pip install setuptools_scm[toml]
+    conda install cmake ninja
+    ```
+8. Install `setuptools_scm`, which is another build dependency, with pip
+    ```bash
+    pip install setuptools_scm[toml] ninja
     ```
 8. Obtain simsopt from github.com/hiddensymmetries.
     ```bash
