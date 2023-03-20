@@ -36,7 +36,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     ```
     or
     ```bash
-    git clone [https://github.com/hiddenSymmetries/simsopt.git](https://github.com/hiddenSymmetries/simsopt.git)
+    git clone https://github.com/hiddenSymmetries/simsopt.git
     ```
     Switch to the simsopt folder and use pip to install simsopt from source. Make sure to install without build isolation.
     ```bash
