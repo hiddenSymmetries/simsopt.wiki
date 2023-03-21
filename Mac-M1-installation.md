@@ -6,7 +6,7 @@ Find below the simsopt and `VMEC` installation instructions from source onto a m
 Much of this installation is similar to the standard Mac installation instructions, but for completeness the entire instruction set will be included here.
 
 ## Conda toolchain only.
-The following instructions for installing simsopt with dependencies obtained from conda work for installaing vmec also.
+The following instructions for installing simsopt with dependencies obtained from conda work for installing vmec also.
 1. Install conda. The installation instructions can be found [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html). 
 
 2. Add conda-forge channel. 
@@ -75,7 +75,7 @@ The following instructions for installing simsopt with dependencies obtained fro
 
 4. Install conda. The installation instructions for doing so can be found [here]{https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html}. I used Miniconda, but presumably Anaconda will also work. 
 
-Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran the step 2 in Macports section
+Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 command. But we are using the python3.9 from macports. Assuming you ran step 2 in Macports section
 
 5. Create a virtual environment named `simsopt_ve`:
     ```bash
