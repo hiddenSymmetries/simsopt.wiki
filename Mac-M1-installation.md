@@ -36,7 +36,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     ```
 8. Install `setuptools_scm`, which is another build dependency, with pip
     ```bash
-    pip install setuptools_scm[toml] ninja
+    pip install setuptools_scm[toml]
     ```
 8. Obtain simsopt from github.com/hiddensymmetries.
     ```bash
