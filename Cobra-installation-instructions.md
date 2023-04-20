@@ -126,5 +126,5 @@ export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${MKL_HOME}/lib/intel64:${NETCDF_HOME}
 ~~~~
 (You may wish to add the line above to your `.bashrc` file for convenience.) Now you should be able to import the vmec python module:
 ~~~~
-srun -n 1 -p interactive python -c "import vmec; print('success')"
+srun -t 1 -n 1 --mem 256M -p interactive python -c "import vmec; print('success')"
 ~~~~
