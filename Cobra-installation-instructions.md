@@ -81,7 +81,7 @@ MPIR_pmi_init(168)...: PMI2_Job_GetId returned 14
 ~~~~
 To check simsopt components that use MPI, you can log in to `cobra-i.mpcdf.mpg.de` (`cobra03-cobra06`) and try something like the following:
 ~~~~
-srun -n 1 -p interactive python -c "import simsopt.util.mpi; print('success')"
+srun -t 1 -n 1 --mem 256M -p interactive python -c "import simsopt.util.mpi; print('success')"
 ~~~~
 
 If you do not require VMEC, (for instance if you are doing stage-2 coil optimization), you can stop here.
