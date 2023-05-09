@@ -40,12 +40,16 @@ Traverse has a low-endian PowerPC64 architecture. Since Github runners don't hav
    pip install dist/*.whl
    pip install .
    ```
-7. Now is the time to install simsopt. Download the source code and use pip to compile and install the package.
+7. Now is the time to install simsopt. Download the source code.
    ```
    git clone https://github.com/hiddensymmetries/simsopt.git
    cd simsopt
    ```
-   Apply the patch (TODO: Link to the patch and the instruction for patch application)
+   Apply the patch for PowerPC
+   ```bash
+   git apply patches/simsopt_ppc.patch
+   ```
+   Install with pip
    ```
    pip install .
    ```
