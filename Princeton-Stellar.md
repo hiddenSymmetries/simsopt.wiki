@@ -68,9 +68,9 @@ This page provides steps to install VMEC and simsopt on Princeton University's *
 
 4. Test the installation by loading the installed `vmec` package
    ```
-   python -c "import vmec; print('Success!')"
+   python -c "import vmec; print('Success')"
    ```
-   If `vmec` is successfully installed, the above command should print `Success!`.
+   If `vmec` is successfully installed, the above command should print `Success`.
 
 
 ## SIMSOPT
