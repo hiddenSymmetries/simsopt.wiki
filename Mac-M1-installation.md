@@ -1,7 +1,4 @@
-# Mac M1 Installation Instructions
 Find below the simsopt and `VMEC` installation instructions from source onto a mac with an M1 chip. The `simsopt` installation works as of March 21, 2021 and the `VMEC` installation works as of July 11, 2022. Installation with only conda-toolchain works as of March 15, 2023 (preferred).
-
-## Simsopt installation
 
 Much of this installation is similar to the standard Mac installation instructions, but for completeness the entire instruction set will be included here.
 
