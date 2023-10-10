@@ -71,7 +71,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     sudo port select --set mpi openmpi-mp-fortran
     ```
 
-## Conda venv
+### Conda venv
 
 4. Install conda. The installation instructions for doing so can be found [here]{https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html}. I used Miniconda, but presumably Anaconda will also work. 
 
@@ -87,7 +87,7 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     ```
    After activating the virtual environment, `(simsopt_ve)` should appear in front of the command prompt.
 
-## Homebrew
+### Homebrew and OpenBLAS
 7. Install homebrew by running
     ```bash
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -98,7 +98,6 @@ Mac Catalina (10.15) comes with python 3.7, which can be accessed with python3 c
     ```
 Replacing ```agood``` in the above command with your cobra username.
 
-## OpenBLAS
 9. Install `openBLAS` by running
     ```
     brew install openblas
@@ -109,7 +108,7 @@ Replacing ```agood``` in the above command with your cobra username.
     export PKG_CONFIG_PATH="/opt/homebrew/opt/openblas/lib/pkgconfig" OPENBLAS="$(brew --prefix openblas)"
     ```
 
-## Simsopt
+### Simsopt
 10. Clone the `simsopt` directory anywhere in your file system, and navigate to that directory
     ```bash
     git clone https://github.com:hiddenSymmetries/simsopt.git
@@ -123,7 +122,7 @@ Replacing ```agood``` in the above command with your cobra username.
     OPENBLAS="$(brew --prefix openblas)" pip install -e ".[MPI]"
     ```
 
-## `VMEC` installation
+### `VMEC` installation
 13. Run the following command to set up conda properly, and install the needed packages using conda:
 ```bash
 conda config --add channels conda-forge
