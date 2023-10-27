@@ -1,4 +1,4 @@
-Find below the simsopt and `VMEC` installation instructions from source onto a mac with an M1 chip. The `simsopt` installation works as of March 21, 2021 and the `VMEC` installation works as of July 11, 2022. Installation with only conda-toolchain works as of March 15, 2023 (preferred).
+Find below the simsopt and `VMEC` installation instructions from source onto a mac with an M1 chip. The `simsopt` installation works as of March 21, 2021 and the `VMEC` installation works as of July 11, 2022. Installation with only conda-toolchain works as of Oct 25, 2023 (preferred) on Mac OS Ventura.
 
 Much of this installation is similar to the standard Mac installation instructions, but for completeness the entire instruction set will be included here.
 
@@ -12,7 +12,7 @@ The following instructions for installing simsopt with dependencies obtained fro
     ```
 3. Create a conda virtual environment and activate it. Instructions can be found [here](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
 
-4. Install netcdf-fortran, openmpi-mpicc, openmpi-mpifort, and openblas (for VMEC2000)
+4. Install compilers, netcdf-fortran, openmpi-mpicc, openmpi-mpifort, and openblas (for VMEC2000)
     ```bash
     conda install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas scalapack
     ```
@@ -20,6 +20,8 @@ The following instructions for installing simsopt with dependencies obtained fro
     ```bash
     conda install mpi4py scikit-build numpy f90wrap
     ```
+Restart the terminal after installing the above packages.
+
 5. Optionally, install VMEC2000 from github.com/hiddensymmetries. Follow the instructions [here](https://github.com/hiddensymmetries/vmec2000). Copy cmake/machines/cmake_mac_manual_conda_config.json to cmake_config_file.json. Then install VMEC2000.
 
 6. Install LLVM-OpenMP and other simsopt dependencies from conda before building simsopt
