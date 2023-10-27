@@ -14,7 +14,7 @@ The following instructions for installing simsopt with dependencies obtained fro
 
 4. Install compilers, netcdf-fortran, openmpi-mpicc, openmpi-mpifort, and openblas (for VMEC2000)
     ```bash
-    conda install netcdf-fortran openmpi-mpicc openmpi-mpifort openblas scalapack
+    conda install compilers netcdf-fortran openmpi-mpicc openmpi-mpifort openblas scalapack
     ```
     Also install VMEC build dependencies such as mpi4py, scikit-build, numpy, f90wrap
     ```bash
