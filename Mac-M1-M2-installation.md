@@ -19,8 +19,8 @@ The following instructions for installing simsopt with dependencies obtained fro
     Also install VMEC build dependencies such as mpi4py, scikit-build, numpy, f90wrap
     ```bash
     conda install mpi4py scikit-build numpy f90wrap
-    ```
-Restart the terminal after installing the above packages.
+    ``` 
+   Restart the terminal after installing the above packages.
 
 5. Optionally, install VMEC2000 from github.com/hiddensymmetries. Follow the instructions [here](https://github.com/hiddensymmetries/vmec2000). Copy cmake/machines/cmake_mac_manual_conda_config.json to cmake_config_file.json. Then install VMEC2000.
 
