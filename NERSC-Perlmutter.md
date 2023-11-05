@@ -1,4 +1,4 @@
-There are several ways to use simsopt on Cori. If you plan to use simsopt in your own driver scripts without editing simsopt itself, you can either use the Shifter container (typically the easiest approach) or install a pre-compiled binary package. If however you plan to edit simsopt itself, you should install from source.
+There are several ways to use simsopt on Perlmutter. If you plan to use simsopt in your own driver scripts without editing simsopt itself, you can either use the Shifter container (typically the easiest approach) or install a pre-compiled binary package. If however you plan to edit simsopt itself, you should install from source.
 
 [NERSC's documentation](https://docs.nersc.gov/development/languages/python/nersc-python/) describes several approaches for using python. "Option 3" is discussed in the Shifter section below, and "Option 2" will be used in the later sections. For the later sections we will use the `conda` package manager to install many of the required packages.
 
@@ -85,7 +85,7 @@ multiple MPI processes on NERSC. Here is an example script for submitting a slur
     #SBATCH --time=00:10:00
     #SBATCH --nodes=1
     #SBATCH --ntasks-per-node=32
-    #SBATCH --constraint=haswell
+    #SBATCH --constraint=cpu
     #SBATCH --image=hiddensymmetries/simsopt:latest
 
     srun shifter /venv/bin/python simsopt_driver
@@ -97,12 +97,12 @@ where `simsopt_driver` can be replaced with the name of your driver script.
 
 To use the simsopt Shifter container in an interactive session on the compute nodes, first run
 
-    salloc --constraint=haswell -N 1 -p debug --image=hiddensymmetries/simsopt:latest -t 00:30:00
+    salloc --constraint=cpu -N 1 -p debug --image=hiddensymmetries/simsopt:latest -t 00:30:00
 
 In the above command, the `image` option is passed to the slurm
-commands directly. The `--constraint=haswell` option means we want
-to run our job on Haswell nodes on cori. The `-N 1` option specifies
-that we want one Haswell node, `-p debug` indicates the debug queue, and
+commands directly. The `--constraint=cpu` option means we want
+to run our job on cpu nodes (rather than gpu nodes) on perlmutter. The `-N 1` option specifies
+that we want one node, `-p debug` indicates the debug queue, and
 `-t 00:30:00` specifies 30 minutes of allocation time for this job.
 After some time, resources are allocated and you can run your jobs. If
 you have navigated to a clone of the simsopt repository, you
@@ -110,7 +110,7 @@ can run the one of the examples as
 
     srun -n 4 shifter  /venv/bin/python examples/1_Simple/tracing_fieldline.py
 
-One cori Haswell node has 32 cores, so you can use any number up to 32
+One perlmutter cpu node has 128 cores, so you can use any number up to 128
 in place of 4 in the above command.  You can also run the parallel
 unit tests by entering
 
@@ -211,7 +211,7 @@ To use MPI with simsopt, we must build `mpi4py` using the system's MPI. To do th
 
 (The `--no-cache-dir` option is usually unnecessary, but it ensures that a clean build is performed in case any temporary files are left from previous unsuccessful build attempts.)
 
-Note that on Cori, simsopt modules that use MPI can only be imported in python from a compute node (either via a batch script or using `srun` in an [interactive session](https://docs.nersc.gov/jobs/interactive/)), not from a login node. The reason is that Cori does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
+Note that on Perlmutter, simsopt modules that use MPI can only be imported in python from a compute node (either via a batch script or using `srun` in an [interactive session](https://docs.nersc.gov/jobs/interactive/)), not from a login node. The reason is that Perlmutter does not allow MPI to be initialized from a login node. If you try, python will exit with an error like this:
 ~~~~
 [Thu Dec 30 06:30:08 2021] [unknown] Fatal error in PMPI_Init_thread: Other MPI error, error stack:
 MPIR_Init_thread(537): 
