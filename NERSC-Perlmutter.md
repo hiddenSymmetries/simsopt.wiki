@@ -196,7 +196,7 @@ Press enter when you are asked if you wish to proceed; installation will take ab
 
 Enter the directory with `cd simsopt`. Now we compile and install the code using
 
-    python setup.py develop
+    pip install -e .
 
 This performs an "editable" install, so any changes you make to the python source are immediately reflected when you import simsopt from any directory. However, if you make changes to the C++ source, you must re-run `python setup.py develop` before those changes take effect. Note that the compiled code is put in the `build` directory, so if you wish to do a clean build, you can delete this directory with `rm -r build` before running `python setup.py develop`.
 
