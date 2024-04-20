@@ -198,7 +198,7 @@ Enter the directory with `cd simsopt`. Now we compile and install the code using
 
     pip install -e .
 
-This performs an "editable" install, so any changes you make to the python source are immediately reflected when you import simsopt from any directory. However, if you make changes to the C++ source, you must re-run `python setup.py develop` before those changes take effect. Note that the compiled code is put in the `build` directory, so if you wish to do a clean build, you can delete this directory with `rm -r build` before running `python setup.py develop`.
+This performs an "editable" install, so any changes you make to the python source are immediately reflected when you import simsopt from any directory. However, if you make changes to the C++ source, you must re-run `pip install -e .` before those changes take effect. Note that the compiled code is put in the `build` directory, so if you wish to do a clean build, you can delete this directory with `rm -r build` before running `pip install -e .`.
 
 If you do not need VMEC and MPI (for instance if you are doing stage-2 coil optimization), then you can stop here.
 
