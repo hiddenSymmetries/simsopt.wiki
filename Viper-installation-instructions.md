@@ -17,7 +17,7 @@ export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${MKL_HOME}/lib/intel64:${HDF5_HOME}/l
 ```
 You will want to add both these lines to `.bashrc` or a similar script.
 
-# Setting up a python virtual environment (venv)
+# Set up a python virtual environment (venv)
 Setup a virtual environment in ~/.simsopt_venv
 
 ```bash
