@@ -24,11 +24,11 @@ Setup a virtual environment in ~/.simsopt_venv
 mkdir ~/.simsopt_venv
 python -m venv --system-site-packages ~/.simsopt_venv/
 source ~/.simsopt_venv/bin/activate
-export PYTHONPATH=${PYTHONPATH}:~/.simsopt_venv3/lib/python3.10/site-packages
+export PYTHONPATH=${PYTHONPATH}:~/.simsopt_venv/lib/python3.10/site-packages
 python -m pip install --upgrade pip
 ```
 
-You will want to add `source ~/.simsopt_venv/bin/activate` and `export PYTHONPATH=${PYTHONPATH}:~/.simsopt_venv3/lib/python3.10/site-packages` to `.bashrc` or a similar script.
+You will want to add `source ~/.simsopt_venv/bin/activate` and `export PYTHONPATH=${PYTHONPATH}:~/.simsopt_venv/lib/python3.10/site-packages` to `.bashrc` or a similar script.
 
 # Install simsopt
 ```bash
