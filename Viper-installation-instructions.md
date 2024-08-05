@@ -75,6 +75,11 @@ Finally, install VMEC by running
 python setup.py build_ext
 python setup.py install
 ```
+To run VMEC, you must first run
+```bash
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${MKL_HOME}/lib/intel64:${HDF5_HOME}/lib:${NETCDF_HOME}/lib
+```
+Make sure to add this to your bashrc / job / etc. files accordingly!
 
 # Install booz_xform
 Installing booz_xform via pip does not work on Viper (as of 2024-07-12).
