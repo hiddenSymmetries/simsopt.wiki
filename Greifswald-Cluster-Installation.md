@@ -1,6 +1,6 @@
 # IPP Greifswald Cluster installation instructions
 
-Find below the `simsopt` and `VMEC` installation instructions from source on the IPP Greifswald cluster. These steps worked at of 4 December 2024. This procedure was figured out in collaboration with Annika Zettl, Philipp Jurasic, and Henry Leyh.
+Find below the `simsopt` and `VMEC` installation instructions from source on the IPP Greifswald cluster. These steps worked at of 4 December 2024. This procedure was figured out in collaboration with Annika Zettl, Philipp Jurašić, and Henry Leyh.
 
 >[!Warning]
 > Installing `simsopt` (as of of 4 December 2024) requires either using an old version of Python (3.10), or an old version of Numpy. In these instructions, the former is used.
