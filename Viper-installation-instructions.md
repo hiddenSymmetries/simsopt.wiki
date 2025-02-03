@@ -73,6 +73,10 @@ to replace the environment variables with their values.
 Finally, install VMEC by running
 ```bash
 python setup.py build_ext
+```
+
+followed by
+```bash
 python setup.py install
 ```
 
