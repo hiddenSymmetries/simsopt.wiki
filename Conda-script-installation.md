@@ -21,7 +21,7 @@ conda --version
 
 If you do get an error, the Anaconda is likely missing on your machine. You will need to install it before proceeding with the guide. The installation instructions can be found [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html).
 
-The rest of the installation commands are combined into a bash installation script [linked here](/assets/install_simsopt_osx.sh):
+The rest of the installation commands are combined into a bash installation script [linked here](assets/install_simsopt_osx.sh):
 Install_simsopt_osx.sh
 
 bash install_simsopt_osx.sh
