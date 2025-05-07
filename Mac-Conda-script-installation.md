@@ -6,7 +6,7 @@ Clone SIMSOPT, BOOZ_XFORM and VMEC2000 into a new folder.
 ```Bash
 git clone https://github.com/hiddenSymmetries/VMEC2000.git
 git clone https://github.com/hiddenSymmetries/booz_xform.git
-git clone -b orbit_resonance https://github.com/hiddenSymmetries/simsopt.git
+git clone https://github.com/hiddenSymmetries/simsopt.git
 ```
 
 # 1. Installation
