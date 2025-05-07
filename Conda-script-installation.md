@@ -24,5 +24,5 @@ If you do get an error, the Anaconda is likely missing on your machine. You will
 The rest of the installation commands are combined into a bash installation script [linked here](assets/install_simsopt_osx.sh); to use it, **from the folder with thee repo (step 0)** run:
 
 ```Bash
-curl
+curl https://raw.githubusercontent.com/wiki/hiddenSymmetries/simsopt/assets/install_simsopt_osx.sh
 ```
