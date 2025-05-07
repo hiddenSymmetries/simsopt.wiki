@@ -24,7 +24,8 @@ conda create -n "$env_name" python=3.10
 check_success "Failed to create conda environment $env_name"
 
 echo "Activating conda environment: $env_name"
-source activate "$env_name" || conda activate "$env_name"
+eval "$(conda shell.bash hook)"
+conda activate "$env_name"
 check_success "Failed to activate conda environment $env_name"
 
 # Install Dependencies
