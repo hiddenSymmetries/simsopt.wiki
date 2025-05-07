@@ -1,6 +1,6 @@
 Based on the [conda toolchain only](https://github.com/hiddenSymmetries/simsopt/wiki/Mac-M1-M2-installation) guide, this note aims to describe installation steps for SIMSOPT, BOOZ_XFORM and VMEC2000 Python extension, in a manner that works for both Intel and M-series MacBooks.
 
-0. Obtain the codes
+# 0. Obtain the codes
 Clone SIMSOPT, BOOZ_XFORM and VMEC2000 into a new folder.
 
 ```Bash
@@ -9,7 +9,7 @@ git clone https://github.com/hiddenSymmetries/booz_xform.git
 git clone -b orbit_resonance https://github.com/hiddenSymmetries/simsopt.git
 ```
 
-1. Installation
+# 1. Installation
 
 Steps here assume that you successfully completed the previous section, and have a folder with all three git repositories in it. 
 
