@@ -39,7 +39,9 @@ The instructions below will install `simsopt`, `VMEC`, and `booz_xform` for the 
 	pip install -e .[MPI,SPEC]
 	```
 
-If you do not need `VMEC`, for example if you are running stage-2 coil optimization, you can stop here.
+If you do not need `SPEC`, you may want to simply run `pip install -e .[MPI]`, as `SPEC` sometimes has some problems with newer versions of `numpy`.
+
+If you do not need `VMEC`, for example if you are running stage-2 coil optimisation, you can stop here.
 
 ## Install VMEC
 7. If you do need `VMEC`, clone the `hiddenSymmetries/VMEC2000` repository and navigate to that directory:
