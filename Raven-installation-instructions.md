@@ -29,7 +29,7 @@ The instructions below will install `simsopt`, `VMEC`, and `booz_xform` for the 
     cd simsopt
     ```
 
-5. Install requirements:
+5. Install requirements. As of July 14th, 2025, you should change ```numpy >= 1.21.0``` to ```numpy < 1.24.0``` inside of ```requirements.txt```:
 	```bash
 	pip install -r requirements.txt
 	```
