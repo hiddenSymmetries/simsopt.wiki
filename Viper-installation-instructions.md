@@ -40,6 +40,7 @@ python -m pip install -e .[MPI]
 
 # Install VMEC
 ```bash
+cd ..
 git clone https://github.com/hiddenSymmetries/VMEC2000
 cd VMEC2000
 python -m pip install f90wrap scikit-build
