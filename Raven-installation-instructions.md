@@ -1,6 +1,6 @@
 # Raven installation instructions
 
-The instructions below will install `simsopt`, `VMEC`, and `booz_xform` for the [Max Planck Computing and Data Facility's](https://www.mpcdf.mpg.de) [Raven supercomputer](https://docs.mpcdf.mpg.de/doc/computing/raven-user-guide.html). These instructions work as of September 2023.
+The instructions below will install `simsopt`, `VMEC`, and `booz_xform` for the [Max Planck Computing and Data Facility's](https://www.mpcdf.mpg.de) [Raven supercomputer](https://docs.mpcdf.mpg.de/doc/computing/raven-user-guide.html). These instructions work as of June 2026.
 
 
 ## Setup environment
@@ -83,9 +83,20 @@ If you do not need `VMEC`, for example if you are running stage-2 coil optimisat
 	python setup.py install
 	```
 
+11. Install the appropriate numpy and pandas versions:
+```bash
+pip uninstall -y pandas numpy
+pip install "numpy<2" "pandas<2.2"
+```
+
+12. The f90wrap installation probably didn't work earlier. Probably this is inneficient, but I made it work by uninstalling and reinstalling f90wrap. I have no idea how these things work, so probably best just to do exactly what I did:
+```bash
+pip uninstall f90wrap
+pip install --no-cache-dir --force-reinstall f90wrap
+```
 
 ## Install booz_xform
-11. If you need `booz_xform`, it can be installed via
+13. If you need `booz_xform`, it can be installed via
 
 ```bash
 pip install booz_xform
